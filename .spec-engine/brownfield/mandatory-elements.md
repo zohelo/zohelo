@@ -1,4 +1,4 @@
-# Mandatory elements of zohelo.com (proposed `inferred`)
+# Mandatory elements of zohelo.com (approved by the owner 22 Dec 2026, `confirmed`)
 
 The data platform's lists are in zohelo-data `.spec-engine/brownfield/mandatory-elements.md`.
 
