@@ -3,7 +3,7 @@
 The public brand site ("Polska w danych / Poland in data") in the repository
 [zohelo/zohelo](https://github.com/zohelo/zohelo). This view is the Architect's (docs/team.md, Architect; O20): current
 state, target state, the gap, and the fitness checks that keep the site on the target. The platform overview is
-[../architecture.md](../architecture.md); the published contract it reads is [../published.md](../published.md).
+[../architecture.md](../architecture.md); the published contract it reads is [published.md in zohelo-data](https://github.com/zohelo/zohelo-data/blob/main/docs/published.md).
 
 ## Current state
 

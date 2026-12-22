@@ -85,3 +85,29 @@ jobs:
         run: >-
           gh release create "site-$(date -u +%Y%m%d-%H%M)" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA"
           --title "zohelo.com $(date -u +%Y-%m-%d)" --generate-notes
+
+  # A failed or cancelled scheduled rebuild opens, or comments on, an `alert` issue (mandatory element Y3), so
+  # GitHub e-mails the owner. Pushes and manual runs have someone watching them.
+  alert:
+    needs: deploy
+    if: (failure() || cancelled()) && github.event_name == 'schedule'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Open or update the alert issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: 'Scheduled rebuild failed: zohelo.com'
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          body="Run $RUN_URL failed or was cancelled. The previous deploy stays live unless the run stopped after the Deploy step. What to do: docs/runbooks.md, \"Scheduled rebuild of zohelo.com\"."
+          number=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues?state=open&labels=alert&per_page=100" \
+            --jq '.[] | select(.title == env.TITLE) | .number' | head -n 1)
+          if [ -n "$number" ]; then
+            gh api "repos/$GITHUB_REPOSITORY/issues/$number/comments" -f body="$body" --silent
+          else
+            gh api "repos/$GITHUB_REPOSITORY/issues" -f title="$TITLE" -f body="$body" -f 'labels[]=alert' --silent
+          fi
