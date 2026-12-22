@@ -9,6 +9,7 @@ pages = re.findall(r"""(?:route\('([^']+)', 'routes/|index\('routes/())""", read
 pages = [p[0] or "/" for p in pages]
 a11y = read("scripts/a11y.config.mjs")
 def covered(page):
+    if page == "portfolio/:slug" and "...studies," in a11y: return True  # listed from the build by the config
     rx = "/" if page == "/" else "/" + re.sub(r":[a-z]+", "[^'\"]+", page)
     return re.search(rf"""['"](/en)?{rx}/?['"]""", a11y) is not None
 tests = g("tests/*.ts") + g("tests/*.tsx")

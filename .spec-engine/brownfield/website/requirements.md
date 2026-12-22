@@ -31,8 +31,8 @@ Evidence: `src/licenceGate.ts`, `scripts/licence-check.ts`. Enforced by: build.
 - When the next scheduled deploy runs (four times a day)
 - Then the site shows it
 
-Evidence: `.github/workflows/deploy.yml`. The workflow raises no alert of its own when a scheduled deploy fails: 21 of the scheduled runs in the
-last 100 deploy runs failed, up to 21 Dec (`observed` through the GitHub API).
+Evidence: `.github/workflows/deploy.yml`. A failed or cancelled scheduled deploy opens or comments on an `alert` issue (Y3). Before that alert
+existed, 21 of the scheduled runs in the last 100 deploy runs failed, up to 21 Dec (`observed` through the GitHub API).
 
 ## WS-05 Every change is checked before merge `observed`
 - Given a pull request
