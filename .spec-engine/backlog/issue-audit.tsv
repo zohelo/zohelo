@@ -1,0 +1,88 @@
+repo	number	verdict	merge_target	module	requirement_ids	reason
+zohelo	479	keep		target	WS-110	Three choices not yet in docs/decisions.md; ticket records them (Q3, Q4, Q7).
+zohelo	478	keep		target	WS-109	No research routes in src/routes.ts; not built.
+zohelo	477	keep		target	WS-108	home.tsx has no such blocks; sixth tile undefined (Q6).
+zohelo	476	keep		target	WS-107	No topic routes in src/routes.ts; "why hot" rule undefined (Q5).
+zohelo	475	keep		target	WS-106	No /briefs route or sentence code.
+zohelo	474	keep		target	WS-104	Charts are client vega (SeriesChart.client.tsx); no Figure.
+zohelo	473	keep		target	WS-105	Pages read 06_published/v1; no _redirects.
+zohelo	472	keep		target	WS-103	src/published.ts has no v2 reader.
+zohelo	471	keep		target	WS-101 WS-102	No terms, privacy or imprint route; public/_headers has no CSP.
+zohelo	461	merge	472	data	WS-18	v1 fixtures are replaced by the v2 fixtures that #472 copies.
+zohelo	448	keep		target	WS-97	SeriesTable.tsx prints raw periods; tooltip title is bare %.
+zohelo	435	rewrite		operations	WS-94 WS-25	Local axe run 23 Dec: target-size gone; contrast and label mismatch remain on many pages, not only home.
+zohelo	422	close		data	WS-12	Obsolete: scripts/licence-check.ts fails a build holding /downloads/ and data export belongs to zohelo BI (#469), so no header and footer link to /data is built.
+zohelo	420	close		data	WS-12	Obsolete: scripts/licence-check.ts fails a build holding /downloads/ and data export belongs to zohelo BI (#469), so no download and citation links on indicator pages is built.
+zohelo	419	close		data	WS-12	Obsolete: scripts/licence-check.ts fails a build holding /downloads/ and data export belongs to zohelo BI (#469), so no /data download page is built.
+zohelo	418	close		data	WS-12	Obsolete: scripts/licence-check.ts fails a build holding /downloads/ and data export belongs to zohelo BI (#469), so no download file list is built.
+zohelo	416	close		design	WS-77 WS-80	Superseded: D31 chose direction C; its p.p. and newest-release points exist in format.ts and chartOfDay.ts.
+zohelo	365	keep		portfolio		Container: owner decision on growth brief not found in docs.
+zohelo	364	keep		portfolio		Container: growth brief not found in docs.
+zohelo	363	keep		portfolio		Container: parent of 364 and 365.
+zohelo	350	keep		design		Container: design system v2 and page specs not finished.
+zohelo	349	close		design	WS-77	Done: zohelo-data decision D31 records the chosen direction with scores.
+zohelo	348	close		design		Done: prototypes exist under design/prototypes/ (editorial, instrument).
+zohelo	347	close		design		Done: docs/design/research.md is merged.
+zohelo	346	keep		design		Container: parent of 347-350; 350 still open.
+zohelo	284	keep		portfolio		Container for product discovery; no decision found that closes it.
+zohelo	283	keep		portfolio		Container for product discovery; no decision found that closes it.
+zohelo	282	keep		portfolio		Container for product discovery; no decision found that closes it.
+zohelo	274	keep		portfolio		Container for product discovery; no decision found that closes it.
+zohelo	273	close		portfolio		Done: docs/portfolio/zohelo-research.md holds the brief with both consultations answered (#249).
+zohelo	270	keep		portfolio		Container for product discovery; no decision found that closes it.
+zohelo	268	keep		portfolio		Owner-only queued decision; no code work, no ticket (Q15); #475 defers the journal.
+zohelo	230	keep		portfolio		Container for product discovery; no decision found that closes it.
+zohelo	228	keep		portfolio		Container for product discovery; no decision found that closes it.
+zohelo	227	keep		portfolio		Container for product discovery; no decision found that closes it.
+zohelo	140	rewrite		shell	WS-30 WS-31 WS-93	Old anchors and search shortcut in the text are stale; public-window navigation differs from D31. Needs Q13 before a ticket.
+zohelo	134	merge	471	target	WS-101	#478 makes /about a section of the imprint page, which #471 builds.
+zohelo	132	merge	471	target	WS-101	Same three legal pages as #471.
+zohelo	131	merge	479	target	WS-110	Imprint details and licence are two of the choices in #479.
+zohelo	129	close		shell	WS-33	Done: src has no form element or consulting hero; contact moves to the imprint (#471).
+zohelo	120	keep		operations	WS-99	rules/branches/main is empty and main unprotected on 23 Dec.
+zohelo	112	keep		operations	WS-100	No beacon seen on zohelo.com on 23 Dec; confirm in a browser.
+zohelo	111	keep		design	WS-98	No design-v release exists.
+zohelo	107	rewrite		design	WS-78	public/ has no favicon and no logo file; the mark is undefined (Q14), so no ticket yet.
+zohelo	106	close		design		Done: D31 sets a serif wordmark; any drawn mark is tracked in #107.
+zohelo	105	merge	140	shell	WS-31	Same header and footer replacement as #140.
+zohelo	95	keep		feeds		Container: sharing cards not built (seo.ts has no og:image).
+zohelo	93	keep		shell	WS-30	Container: parent of #105 and #140.
+zohelo	90	merge	478	target	WS-109	Case studies are replaced by research pieces.
+zohelo	87	merge	478	target	WS-109	/about and /portfolio are replaced by #478 and #471.
+zohelo	81	merge	471	target	WS-101	Deliverable for the pages #471 builds.
+zohelo	80	close		pages	WS-76	Done: no GCP, Google Drive, MetricFlow, Finnhub or form text left in src.
+zohelo	76	keep		operations	WS-99	Container: gate not required on main yet (#120).
+zohelo	72	keep		feeds		Container: no newsletter code; owner question Q12.
+zohelo	71	keep		feeds		Container: no signup exists; depends on Q12.
+zohelo	70	keep		feeds		Container: provider not chosen; depends on Q12.
+zohelo	68	merge	473	indicators	WS-52	#473 rebuilds the indicator page template on v2.
+zohelo	60	keep		operations	WS-100	Container of #112.
+zohelo	59	rewrite		design	WS-88	zohelo BI adoption is obsolete (O27, BI has its own template); only the data portal part may remain.
+zohelo	58	keep		design	WS-98	Container of #111.
+zohelo	56	keep		design		Container of #107.
+zohelo	55	keep		design	WS-82 WS-83 WS-84 WS-85	Container: components exist; close with the v1 release.
+zohelo	50	close		data	WS-12	Obsolete: licence-check forbids /downloads/ and export belongs to zohelo BI (#469).
+zohelo	49	keep		feeds	WS-69 WS-70	Container: calendar links exist; no open child to verify acceptance.
+zohelo	48	keep		feeds	WS-69 WS-70	Container for the calendar page.
+zohelo	46	keep		indicators		Container: per-source release on zohelo.com, tracked outside this repo.
+zohelo	45	keep		indicators		Container: per-source release on zohelo.com, tracked outside this repo.
+zohelo	44	keep		indicators		Container: per-source release on zohelo.com, tracked outside this repo.
+zohelo	43	keep		indicators		Container: per-source release on zohelo.com, tracked outside this repo.
+zohelo	42	keep		indicators		Container: per-source release on zohelo.com, tracked outside this repo.
+zohelo	39	keep		build	WS-01 WS-07	Container.
+zohelo	38	merge	478	target	WS-109	Portfolio case studies are replaced by research pieces.
+zohelo	37	merge	478	target	WS-109	About and portfolio stub replaced by #478.
+zohelo	34	keep		pages		Container (area or epic).
+zohelo	33	keep		operations		Container (area or epic).
+zohelo	31	keep		feeds		Container (area or epic).
+zohelo	30	keep		indicators		Container (area or epic).
+zohelo	29	close		feeds	WS-67 WS-68	Done: /changes route, scripts/rss.ts and scheduled rebuild exist.
+zohelo	28	merge	475	home	WS-44	#475 and #477 replace the rule-based chart of the day with release briefs.
+zohelo	26	keep		operations		Container (area or epic).
+zohelo	25	keep		design		Container (area or epic).
+zohelo	24	close		pages	WS-12	Done for /sources (src/routes/sources.tsx); /data is obsolete because licence-check forbids downloads (#469).
+zohelo	23	keep		feeds		Container (area or epic).
+zohelo	22	keep		operations		Container (area or epic).
+zohelo	21	keep		feeds		Container (area or epic).
+zohelo	20	keep		design		Container (area or epic).
+zohelo	19	keep		pages		Container (area or epic).

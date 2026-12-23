@@ -11,4 +11,4 @@ The data platform's lists are in zohelo-data `.spec-engine/brownfield/mandatory-
 | Y5 | No number from a source without a settled licence |
 | Y6 | Every change is checked before merge |
 
-Y1 to Y4 are measured in `website/gaps.md`; Y5 and Y6 are met (`website/requirements.md`).
+Y1 to Y4 are measured in `website/gaps.md`; Y5 and Y6 are met (`website/requirements/`).
