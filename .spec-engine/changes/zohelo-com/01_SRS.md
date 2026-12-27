@@ -355,13 +355,13 @@ Nothing is dropped, only ordered. Inside every release the core comes first. The
 
 - LEG-04 One page, linked from every footer, gives the name of the owner and an email address, with exactly the words the owner enters in one place. While that place is empty the site does not count as ready for the first official release.
   Status: new
-  Source: R-75, R-76, R-84, R-175, issue #471, issue #479, issue #131, issue #134, owner Q-3
+  Source: R-75, R-76, R-84, R-175, issue #471, issue #479, issue #131, issue #134, owner https://claude.ai/code/project/chan_01EeepAbybjno9DsptJWdutu?thread=cmsg_01EeepAbybjno9DsptJWdutuQd8gX1mDLCGSnarC5nHb57
 
 ##### Feature: Licence of own work
 
 - LEG-05 Texts and charts made by the site may be reused by anybody who names zohelo and the publisher; the page of terms says so and names the licence CC BY 4.0. The figures keep the licence of their publishers. The code stays all rights reserved.
   Status: new
-  Source: R-69, R-81, R-83, issue #479, issue #131, owner Q-2
+  Source: R-69, R-81, R-83, issue #479, issue #131, owner https://claude.ai/code/project/chan_01EeepAbybjno9DsptJWdutu?thread=cmsg_01EeepAbybjno9DsptJWdutuQd8gX1mDLCGSnarC5nHb57
 
 ##### Feature: Nothing from strangers
 
@@ -505,7 +505,7 @@ Nothing is dropped, only ordered. Inside every release the core comes first. The
 
 - NEW-07 There is no newsletter and no address of a reader is kept. The feed and the calendar file are the ways to be told about something new.
   Status: built
-  Source: R-123, issue #31, issue #70, issue #71, issue #72, existing WS-68, owner Q-1
+  Source: R-123, issue #31, issue #70, issue #71, issue #72, existing WS-68, owner https://claude.ai/code/project/chan_01EeepAbybjno9DsptJWdutu?thread=cmsg_01EeepAbybjno9DsptJWdutuQd8gX1mDLCGSnarC5nHb57
 
 #### Module: Topics
 
