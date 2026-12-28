@@ -82,6 +82,7 @@ Nothing is dropped, only ordered. Inside every release the core comes first. The
 | 3. New every day | sentences on new figures, new home page, calendar, feed | New figures in words, Home, Release calendar |
 | 4. Found and passed on | pictures for links, a line to quote, regions with more figures, the finding of an indicator | Sharing and quoting, Regions, Indicators, Frame and finding |
 | 5. When switched on | topics, research pieces, links into the BI portal | Topics, Research pieces |
+| 6. Complete | what the comparison with the standard elements of a website showed to be missing ([elements.md](elements.md)) | Legal and privacy, Build, checks and delivery, Regions, Research pieces |
 
 ### 1.9 Definitions
 
@@ -289,6 +290,12 @@ Nothing is dropped, only ordered. Inside every release the core comes first. The
 - FRA-07 Every address the site ever gave to an indicator, a region or a list leads to its page of today or to the nearest list. The rules stay for good.
   Status: new
   Source: R-45, R-46, issue #473, existing WS-105
+- FRA-09 The site stands at the owner's own address, zohelo.com. The same pages under www.zohelo.com name zohelo.com as the main one.
+  Status: built
+  Source: owner https://claude.ai/code/project/chan_01EeepAbybjno9DsptJWdutu?thread=cmsg_01EeepAbybjno9DsptJWdutuAfQtRSENqu2QiQN8J6HPtB, existing scripts/cloudflare-setup.ts
+- FRA-10 Every page names one main address for itself. Where the same content has a second address, both name the same main one.
+  Status: built
+  Source: owner https://claude.ai/code/project/chan_01EeepAbybjno9DsptJWdutu?thread=cmsg_01EeepAbybjno9DsptJWdutuAfQtRSENqu2QiQN8J6HPtB, existing src/seo.ts
 
 ##### Feature: Find by typing
 
@@ -362,12 +369,18 @@ Nothing is dropped, only ordered. Inside every release the core comes first. The
 - LEG-05 Texts and charts made by the site may be reused by anybody who names zohelo and the publisher; the page of terms says so and names the licence CC BY 4.0. The figures keep the licence of their publishers. The code stays all rights reserved.
   Status: new
   Source: R-69, R-81, R-83, issue #479, issue #131, owner https://claude.ai/code/project/chan_01EeepAbybjno9DsptJWdutu?thread=cmsg_01EeepAbybjno9DsptJWdutuQd8gX1mDLCGSnarC5nHb57
+- LEG-10 One list names every library, letter, picture and map border of others that reaches the reader, with its version and licence. A script makes it, and the check refuses a part whose licence is unknown or not allowed. The page of terms links to it.
+  Status: new
+  Source: owner https://claude.ai/code/project/chan_01EeepAbybjno9DsptJWdutu?thread=cmsg_01EeepAbybjno9DsptJWdutuAfQtRSENqu2QiQN8J6HPtB, proposal
 
 ##### Feature: Nothing from strangers
 
 - LEG-06 The reader's browser loads nothing from other companies except the count of visits. The browser is told this rule and enforces it on every page.
   Status: new
   Source: R-98, R-95, R-94, issue #471, issue #33, existing WS-102, existing WS-78
+- LEG-09 Every connection to the site is encrypted. An address asked without encryption leads to the encrypted one.
+  Status: built
+  Source: owner https://claude.ai/code/project/chan_01EeepAbybjno9DsptJWdutu?thread=cmsg_01EeepAbybjno9DsptJWdutuAfQtRSENqu2QiQN8J6HPtB, existing scripts/cloudflare-setup.ts
 
 ##### Feature: Report an error
 
@@ -377,6 +390,9 @@ Nothing is dropped, only ordered. Inside every release the core comes first. The
 - LEG-08 Our own mistakes that readers could see stand in one public list with date, page, what was wrong and what is right. An entry is a line in a text file.
   Status: new
   Source: R-71, R-72, proposal
+- LEG-11 Whoever finds a weakness of the site can report it so that only the owner reads it. The way is written down in the repository and open; a script looks once a day whether it still is and opens one alert when not.
+  Status: change
+  Source: owner https://claude.ai/code/project/chan_01EeepAbybjno9DsptJWdutu?thread=cmsg_01EeepAbybjno9DsptJWdutuAfQtRSENqu2QiQN8J6HPtB, existing .github/SECURITY.md, proposal
 
 #### Core: Build, checks and delivery
 
@@ -581,6 +597,9 @@ Nothing is dropped, only ordered. Inside every release the core comes first. The
 - REG-02 The profile of a voivodeship shows every indicator that has values for all 16, at least six once six are published: value, rank, Poland, neighbours, period and publisher, and one sentence for each.
   Status: change
   Source: R-145, R-146, R-148, issue #473, existing WS-63, existing WS-64
+- REG-05 The address of a voivodeship holds its name, not its number: /regions/mazowieckie. The old addresses with numbers lead on.
+  Status: change
+  Source: owner https://claude.ai/code/project/chan_01EeepAbybjno9DsptJWdutu?thread=cmsg_01EeepAbybjno9DsptJWdutuAfQtRSENqu2QiQN8J6HPtB, proposal
 
 ##### Feature: Names
 
@@ -638,12 +657,18 @@ Nothing is dropped, only ordered. Inside every release the core comes first. The
 - PIE-01 One text file per language with title, date and summary becomes a page with day of publication and of the last change. Without a file there is no page, no menu entry and no block.
   Status: change
   Source: R-171, R-172, R-174, R-177, issue #478, issue #37, issue #38, issue #87, issue #90, existing WS-72, existing WS-73, existing WS-109
+- PIE-03 A piece can be marked as a draft. A draft can be looked at on a preview address, where it says that it is one; it is never on zohelo.com and never offered to search engines.
+  Status: new
+  Source: owner https://claude.ai/code/project/chan_01EeepAbybjno9DsptJWdutu?thread=cmsg_01EeepAbybjno9DsptJWdutuAfQtRSENqu2QiQN8J6HPtB, proposal
 
 ##### Feature: Charts inside a text
 
 - PIE-02 A piece can hold charts of the site. Their numbers stay those of the day of publication, stored beside the text; each chart says so and links to the page of today.
   Status: new
   Source: R-173, R-176, issue #478, proposal
+- PIE-04 A piece can hold pictures. The build makes them small and sends each in the size the screen needs. A picture without a description for those who can't see it stops the build.
+  Status: new
+  Source: owner https://claude.ai/code/project/chan_01EeepAbybjno9DsptJWdutu?thread=cmsg_01EeepAbybjno9DsptJWdutuAfQtRSENqu2QiQN8J6HPtB, proposal
 
 #### Module: Sharing and quoting
 
@@ -722,6 +747,9 @@ calendar, topics, outlines of the voivodeships, state of the sources. In the rep
 - SEC-01 The site takes no input from readers and holds no key. The key for the published files can only read and exists only where the site is built.
   Status: built
   Source: existing WS-12, existing WS-20, existing WS-23
+- SEC-02 Every account that can change the site, its address or its keys asks for a second step at sign-in. This stands on the list before the first official release.
+  Status: new
+  Source: owner https://claude.ai/code/project/chan_01EeepAbybjno9DsptJWdutu?thread=cmsg_01EeepAbybjno9DsptJWdutuAfQtRSENqu2QiQN8J6HPtB, proposal
 
 #### Maintainability
 - MNT-01 A new indicator, source or topic needs no change of program. No program file is longer than 500 lines; longer ones are divided before they are changed.
@@ -746,6 +774,12 @@ Not applicable: nobody and nothing depends on the site at the moment of use. Wro
 - RUN-03 If the site ends, its last state stays readable as ready pages, with the date it stopped.
   Status: new
   Source: proposal
+- RUN-04 The steps for running and repairing the site are written down: deploy, undo, a build that fails, a site that does not answer, a changed key, the end of the site. Each says where to look, what to do and how to see that it worked. Every alert names its step.
+  Status: change
+  Source: owner https://claude.ai/code/project/chan_01EeepAbybjno9DsptJWdutu?thread=cmsg_01EeepAbybjno9DsptJWdutuAfQtRSENqu2QiQN8J6HPtB, existing docs/runbooks.md, proposal
+- RUN-05 The site runs on free plans. A script measures after every build how much of their limits it uses, warns from 80 percent, and stops a build that is above a limit.
+  Status: new
+  Source: owner https://claude.ai/code/project/chan_01EeepAbybjno9DsptJWdutu?thread=cmsg_01EeepAbybjno9DsptJWdutuAfQtRSENqu2QiQN8J6HPtB, proposal
 
 ## 4. Verification
 
@@ -788,9 +822,14 @@ Small tests of single functions are not asked for (owner, 26 Dec 2026); those th
 | Newsletter, journal, reports, research data sets, growth (#227, #228, #230, #268, #270, #273, #274, #282, #283, #284, #364, #365) | see 1.2 and [questions.md](questions.md) | the owner's answer |
 | Topic without a figure of ours | shown, but not offered to search engines (TOP-03) | a page of links only is seen as poor content |
 | Cards to post by hand | no part of their own (SHR-01) | the picture for links is the same card |
+| Publishing at a set time | not in the product | the site is built four times a day by the clock; a piece appears with the merge that takes its draft mark away |
+| One store of pictures | not in the product | one owner and few pictures: each stands beside the text that uses it |
+| Addresses of voivodeships | names in place of numbers (REG-05) | a reader and a search engine can read them; the old ones lead on, so nothing is lost |
 | Sixth key figure | the interest rate, or the next of a written list (HOM-02) | the rate waits for NBP, so the list decides until then |
 
 ### Not checked
+- Whether the accounts at GitHub, Cloudflare and the seller of the address ask for a second step today (SEC-02). Only the owner can see that.
+- On 28 December 2026 the private way to report a weakness was switched off in this repository (LEG-11), although SECURITY.md names it. Only the owner can switch it on.
 - The clauses of the ISO standards were not read; only their section names are used.
 - Today's speed on a phone was not measured; the numbers in 3.4 are targets.
 - Whether the press law, the act on electronic services and the Polish act on open data apply, and how.
