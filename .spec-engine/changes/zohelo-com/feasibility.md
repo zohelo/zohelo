@@ -1,0 +1,97 @@
+# Feasibility: zohelo.com
+
+Part of step 6 of the design order. For each feature of the [specification](01_SRS.md) the way it is made: **build** it here, **reuse** it from another product of ours, or **take** a part of others. No way removes a requirement: what is reused or taken is still connected and tested by an issue. "Exists" means that it was built or taken before this study. Licences of packages are those written in the packages themselves; prices were read on 28 December 2026.
+
+- Published data: Read before every build | build | exists; a script that fetches our own files
+- Published data: The new form of the files | reuse zohelo-data | the form is written there and the files come from there; the entry that reads them is built here
+- Published data: The form is checked | reuse zohelo-data | the written form is copied from there; the comparison is a short script of our own
+- Published data: No terms, no figure | reuse zohelo-data | which source has settled terms is decided there; the search through finished pages is built here
+- Published data: One source per figure and chart | build | our own rule
+- Published data: Made-up values look made-up | build | exists
+- Trust in a number: What the number is | reuse zohelo-data | names and units come in the published files; the words around them are built here
+- Trust in a number: Whose number it is | reuse zohelo-data | publisher, licence and day come in the published files
+- Trust in a number: Definition | reuse zohelo-data | the texts come in the published files
+- Trust in a number: Three dates apart | reuse zohelo-data | the dates come in the published files
+- Trust in a number: First estimates | reuse zohelo-data | the marks come in the published files
+- Trust in a number: Good and bad | reuse zohelo-data | the good direction of an indicator is agreed there
+- Trust in a number: Numbers in the reader's language | build | on the number and date functions of the language, no package needed
+- Charts: Part of the page | build | four simple forms drawn in the build; the library of today makes a page more than twice as heavy as allowed (ADR-1)
+- Charts: Table behind it | build | part of our own charts
+- Charts: Drawn right | build | part of our own charts
+- Charts: Map of voivodeships | reuse zohelo-data | the borders are published there; the drawing is built here once (ADR-8)
+- Charts: Line to compare with | build | part of our own charts
+- Charts: Way into the BI portal | reuse zohelo-bi | the chart to look closer stands there; here is only the link
+- Frame and finding: Same frame everywhere | build | exists
+- Frame and finding: Two languages | build | exists
+- Frame and finding: Found by search engines | build | exists; short scripts after the build
+- Frame and finding: Old addresses | build | a list of lines in the form that Cloudflare Pages reads
+- Frame and finding: Find by typing | build | some hundred names need no search service
+- Look and accessibility: One look | build | our own list of colours and sizes
+- Look and accessibility: Usable by everybody | take axe-core | the usual rules for a check by script, in use today | MPL-2.0 | none | https://www.npmjs.com/package/axe-core
+- Look and accessibility: On every screen | take Playwright | opens the pages in a browser at three widths, in use today | Apache-2.0 | none | https://www.npmjs.com/package/playwright
+- Look and accessibility: Name and mark | build | our own mark
+- Look and accessibility: Dark appearance | build | a second list of values
+- Legal and privacy: Terms of use | build | our own words; the table of sources comes from the published files
+- Legal and privacy: Privacy | build | our own words
+- Legal and privacy: Who runs the site | build | a text file and a page
+- Legal and privacy: Licence of own work | build | our own words, and a short script that reads the licences out of the packages; a package for this would be one more part to trust
+- Legal and privacy: Nothing from strangers | build | a file of rules that Cloudflare Pages sends
+- Legal and privacy: Report an error | take GitHub private vulnerability reporting | a report about a weakness must reach the owner alone, without a mailbox of our own; errors in figures go by an ordinary link for mail | service, terms of GitHub | none | https://docs.github.com/en/code-security/security-advisories/working-with-repository-security-advisories/configuring-private-vulnerability-reporting-for-a-repository
+- Build, checks and delivery: Built by itself | take GitHub Actions | runs the build by the clock, in use today | service, terms of GitHub | none for a public repository | https://docs.github.com/en/billing/concepts/product-billing/github-actions
+- Build, checks and delivery: Nothing unchecked | build | one program that starts our own checks
+- Build, checks and delivery: No broken site | build | short scripts; the version before is kept by Cloudflare Pages
+- Build, checks and delivery: Tests of every part | build | our own checks
+- Build, checks and delivery: Light pages | build | a script that adds up the files of a page
+- Build, checks and delivery: Safe parts | take Dependabot | proposes new versions once a week, in use today | service, terms of GitHub | none | https://docs.github.com/en/code-security/dependabot
+- Build, checks and delivery: Count of visits | take Cloudflare Web Analytics | counts pages without cookies; an own count would need a server | service, terms of Cloudflare | none | https://developers.cloudflare.com/web-analytics/
+- Home: What is new | build | made of parts of the site
+- Home: Key figures | build | made of parts of the site
+- Home: Next releases | build | made of parts of the site
+- Home: Regions on the home page | build | made of parts of the site
+- Home: What goes | build | taken away
+- Home: Nothing empty | build | our own check
+- New figures in words: Sentence by rules | build | written rules, never a language model (owner, 11 November 2026)
+- New figures in words: Page of the newest | build | made of parts of the site
+- New figures in words: News feed | build | exists; a short file in a known form
+- New figures in words: Sentence at the indicator | build | the same rules
+- New figures in words: Made by rules, and says so | build | our own words
+- New figures in words: Newsletter | build | there is none; feed and calendar file take its place
+- Topics: List of topics | reuse zohelo-data | the ranking is made there; the page is built here
+- Topics: Page of a topic | reuse zohelo-data | headlines and links to indicators come in the published files
+- Topics: Why it is high | reuse zohelo-data | the three signals come in the published files; the line of words is built here
+- Topics: Off until switched on | build | follows from the list of pages (ADR-3)
+- Indicators: List by subject | build | made of parts of the site
+- Indicators: Page of an indicator | build | made of parts of the site
+- Indicators: Beside the EU | build | made of parts of the site
+- Indicators: Other sources | reuse zohelo-data | the values of other publishers come in the published files
+- Indicators: Voivodeships in order | build | made of parts of the site
+- Regions: Map and ranking | build | made of parts of the site
+- Regions: Profile | build | made of parts of the site
+- Regions: Names | build | a list of 16 names
+- Regions: Level of the site | build | our own rule
+- Release calendar: File to subscribe | build | exists; a short file in a known form
+- Release calendar: Page of releases | reuse zohelo-data | the dates come in the published files
+- Release calendar: One entry | build | the same form of file
+- Sources and method: List of sources | reuse zohelo-data | publishers and licences come in the published files
+- Sources and method: How it is made | build | our own words
+- Research pieces: A text file becomes a page | take remark | turns text with simple marks into a page, in use today; a system to manage content would be an account and a server for one writer | MIT | none | https://www.npmjs.com/package/remark
+- Research pieces: Charts inside a text | build | our own charts with stored figures; pictures are made small by the browser that the checks use anyway
+- Sharing and quoting: Picture for a link | build | photographed from a page by the browser that the checks use anyway (ADR-9)
+- Sharing and quoting: Line to quote | build | a line of text and a button
+- USE-01 | build | proven by the trial with five people
+- USE-02 | build | proven by pages in three kinds of browser
+- USE-03 | build | our own words
+- SPD-01 | build | measured by a script in the check
+- SPD-02 | build | measured by a script in the check
+- COM-01 | build | proven by one opening by a person in the named programs
+- REL-01 | build | counted by the hourly watch
+- REL-02 | build | the build stops at the first fault
+- SEC-01 | build | there is no server part
+- SEC-02 | build | a line on the list before the first official release; the second step itself belongs to GitHub, Cloudflare and the seller of the address
+- MNT-01 | build | parts register themselves (ADR-3), and a rule of our own
+- FLX-01 | build | one part knows the form
+- RUN-01 | take Dependabot | proposes new versions once a week, in use today | service, terms of GitHub | none | https://docs.github.com/en/code-security/dependabot
+- RUN-02 | build | a page made from the list of known pages
+- RUN-03 | build | a text file switches the site to its last state
+- RUN-04 | build | our own words, and a rule that keeps alerts and steps together
+- RUN-05 | build | a script that counts files and deploys
