@@ -1,6 +1,9 @@
 {
   "change_id": "zohelo-com",
   "kind": "existing",
+  "sets": [
+    "website"
+  ],
   "steps": {
     "input": {
       "seal": "c416c143015bb42b93b9cd184c318944bb9194210d7428b02e04adee7a849ec2"
@@ -15,27 +18,11 @@
       "seal": "36a202c4661873ca2ef12cfe77586bf85b332f9b8103de9bdeea0f6a3d2dda4e"
     },
     "specification": {
-      "seal": "95392ec164293eedfcffb126acdeab0ace450db7ba148bdbc59b6c22b3df62af",
+      "seal": "4cd729bdb323a3fc1744af97ad8a36b1c47a914efa986a32ccf38a7b4f14061c",
       "approval": {
-        "words": "Approve, start the design",
-        "link": "https://claude.ai/code/project/chan_01EeepAbybjno9DsptJWdutu?thread=cmsg_01EeepAbybjno9DsptJWdutuQd8gX1mDLCGSnarC5nHb57",
-        "date": "2026-12-27"
-      }
-    },
-    "design": {
-      "seal": "02affa22e0a2d509014bf9c087a77d26e1c9674fb80e7f4cefeb11517c510d3f",
-      "approval": {
-        "words": "Approve, newspaper look",
-        "link": "https://claude.ai/code/project/chan_01EeepAbybjno9DsptJWdutu?thread=cmsg_01EeepAbybjno9DsptJWdutuQd8gX1mDLCGSnarC5nHb57",
-        "date": "2026-12-27"
-      }
-    },
-    "backlog": {
-      "seal": "daac09257a036ed894b3b1b446fb657680e27c7b1c501de3a9427cbd47a290ab",
-      "approval": {
-        "words": "Approve",
-        "link": "https://claude.ai/code/project/chan_01EeepAbybjno9DsptJWdutu?thread=cmsg_01EeepAbybjno9DsptJWdutuQd8gX1mDLCGSnarC5nHb57",
-        "date": "2026-12-27"
+        "words": "Add as proposed",
+        "link": "https://claude.ai/code/project/chan_01EeepAbybjno9DsptJWdutu?thread=cmsg_01EeepAbybjno9DsptJWdutuAfQtRSENqu2QiQN8J6HPtB",
+        "date": "2026-12-28"
       }
     }
   }

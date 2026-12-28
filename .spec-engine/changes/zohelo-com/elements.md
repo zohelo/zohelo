@@ -1,0 +1,77 @@
+# Standard elements of zohelo.com
+
+Each element that a product of this type must have ([lists](https://github.com/rutkala/spec-engine-template/tree/main/elements), sets core and website) and the requirement that brings it. What the product goes without has its reason.
+
+- CORE-01 | does not apply | everything on the site is public (specification 1.2)
+- CORE-02 | does not apply | the site has no accounts
+- CORE-03 | does not apply | the site has no accounts
+- CORE-04 | DAT-02, DAT-04
+- CORE-05 | LEG-09
+- CORE-06 | SEC-01
+- CORE-07 | DAT-08, BLD-04
+- CORE-08 | LEG-10
+- CORE-09 | RUN-01, BLD-08
+- CORE-10 | LEG-11
+- CORE-11 | does not apply | the site has no accounts and takes no input
+- CORE-12 | LEG-03
+- CORE-13 | BLD-09, NEW-07
+- CORE-14 | does not apply | the site keeps no data of readers (LEG-03, BLD-09)
+- CORE-15 | does not apply | the site keeps no data of readers (LEG-03, BLD-09)
+- CORE-16 | LOO-03
+- CORE-17 | HOM-06, FRA-02, FRA-08
+- CORE-18 | SRC-02, USE-03
+- CORE-19 | DAT-02, REL-02
+- CORE-20 | SPD-01, SPD-02, REL-01, BLD-07
+- CORE-21 | BLD-02
+- CORE-22 | does not apply | every page is made again from the published files and the repository
+- CORE-23 | BLD-05
+- CORE-24 | BLD-03, BLD-04
+- CORE-25 | RUN-04
+- CORE-26 | RUN-05
+- CORE-27 | RUN-02, RUN-03
+- WEB-01 | IND-01, PIE-01
+- WEB-02 | PIE-03
+- WEB-03 | not needed | the site is built four times a day by the clock; a piece appears with the merge that takes its draft mark away
+- WEB-05 | PIE-02, IND-02
+- WEB-06 | not needed | one owner and few pictures; each stands beside the text that uses it
+- WEB-07 | does not apply | the browser loads nothing from other companies (LEG-06)
+- WEB-08 | IND-01, TOP-01
+- WEB-09 | LOO-01, LOO-02
+- WEB-10 | FRA-01
+- WEB-11 | LOO-06
+- WEB-12 | LOO-05
+- WEB-13 | FRA-01
+- WEB-14 | FRA-01
+- WEB-15 | FRA-08
+- WEB-16 | HOM-01, IND-04
+- WEB-17 | FRA-02
+- WEB-18 | FRA-09
+- WEB-19 | REG-05
+- WEB-20 | FRA-07, RUN-02
+- WEB-21 | FRA-04
+- WEB-22 | FRA-05
+- WEB-23 | FRA-05, TOP-03
+- WEB-24 | FRA-10
+- WEB-25 | FRA-06
+- WEB-26 | FRA-03
+- WEB-27 | SHR-01
+- WEB-29 | NEW-04
+- WEB-30 | not needed | the owner decided that no address of a reader is kept (NEW-07)
+- WEB-31 | LEG-07, LEG-04
+- WEB-32 | does not apply | the site takes no input from readers (SEC-01)
+- WEB-33 | does not apply | the site takes no input from readers (SEC-01)
+- WEB-34 | does not apply | no accounts (specification 1.2)
+- WEB-35 | does not apply | everything on the site is public
+- WEB-36 | BLD-09
+- WEB-37 | LOO-03, SHR-01
+- WEB-38 | SPD-01, BLD-07
+- WEB-39 | PIE-04
+- WEB-40 | does not apply | one owner writes, as text files in the repository
+- WEB-41 | BLD-03
+- WEB-42 | SEC-02
+- WEB-43 | RUN-03, PIE-01
+- WEB-45 | not needed | the site changes only by a checked change of its code (BLD-03)
+- WEB-46 | not needed | the figures are read by programs from the published files of zohelo-data; the site itself has the feed and the calendar file
+- WEB-48 | LEG-04
+- WEB-49 | does not apply | nothing is stored in the browser (LEG-03, BLD-09)
+- WEB-50 | LEG-01, LEG-05
