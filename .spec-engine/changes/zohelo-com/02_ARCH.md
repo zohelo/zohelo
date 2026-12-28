@@ -7,7 +7,7 @@ diagrams those of C4. What a script can check is in [design.json](design.json): 
 
 1. **The site stays thin until more indicators are released.** It shows only released figures of the new form (DAT-03). The design works with 6 and with 600 indicators; the pictures show 8.
 2. **A lawyer has not read the legal pages.** Their words in the pictures are a draft.
-3. **What was not tried:** undoing a deploy by script, pages that are told their own list of allowed scripts, counting which files a check really ran. The first issue of each proves it.
+3. **What was not tried:** undoing a deploy by script, pages that are told their own list of allowed scripts, counting which files a check really ran, whether deploys by script count toward the 500 deploys a month of the free plan (ADR-16). The first issue of each proves it.
 4. **Two sites next to each other for a while.** Old pages go on working on the old form of the files until the issues of release 1 have moved each of them. During that time both readers of files exist.
 5. **15 imports in 7 files cross the borders between parts** (5.4). The first issue that touches such a file repairs it.
 6. **The pictures are drawings.** Figures are real and come from Eurostat, but dates of coming releases, topics, headlines and marks such as "revised" are examples. They are in English; every page exists in Polish as well, and longer Polish words were not drawn.
@@ -15,7 +15,7 @@ diagrams those of C4. What a script can check is in [design.json](design.json): 
 ## 1. Introduction and Goals
 
 ### 1.1 Requirements overview
-16 parts and 109 requirements in [01_SRS.md](01_SRS.md): 18 are built, 47 change, 44 are new. The way the site is made stays: ready pages, built from published files.
+16 parts and 120 requirements in [01_SRS.md](01_SRS.md): 21 are built, 50 change, 49 are new. For each feature [feasibility.md](feasibility.md) says whether it is built, reused from another product of ours or taken from others. The way the site is made stays: ready pages, built from published files.
 
 ### 1.2 Quality goals, ranked
 
@@ -209,7 +209,7 @@ A part adds something by a file in its own folder. Nothing central has to be cha
 | a daily comparison | `checks/daily/<part>/<name>.ts` | Watch |
 | stored published files, good or broken | `checks/files/<name>/files.json`, one file from path to content, at most 1 MB | the proofs |
 | a mistake of ours | a line in `content/mistakes.yaml` | the page of mistakes |
-| a piece | `content/pieces/<name>.pl.md`, `<name>.en.md`, `<name>.json` with the figures of its charts | the page of pieces |
+| a piece | `content/pieces/<name>.pl.md`, `<name>.en.md`, `<name>.json` with the figures of its charts, `<name>/` with its pictures | the page of pieces |
 | an old address | a line in `content/old-addresses.yaml` | the file of redirects |
 
 `checks/run.ts <kind>` finds and starts all files of a kind and prints every fault with file and line.
@@ -300,15 +300,15 @@ Pictures: [`screens/`](screens).
 | [Indicators](screens/indicators.png) | `/indicators` | all by subject with newest value; typing shortens the list | [no name fits: subjects](screens/states.png) |
 | [Indicator](screens/indicator.png), [on a phone](screens/indicator-phone.png) | `/indicators/<name>` | sentence, value, chart with the EU, table, definition, publisher, dates, line to quote, other publishers; below them ranking and map where 16 values exist | each part without data is left out; [withdrawn](screens/states.png) |
 | [Regions](screens/regions.png), [on a phone](screens/regions-phone.png) | `/regions`, `/regions/wskaznik/<name>` | sentence, choice of indicator, map beside ranking | a count has the ranking only |
-| [Voivodeship](screens/profile.png) | `/regions/<code>` | all figures with rank, Poland and neighbours; one chart; sentences | below six figures the page shows what it has |
+| [Voivodeship](screens/profile.png) | `/regions/<name>`, until release 6 `/regions/<number>` | all figures with rank, Poland and neighbours; one chart; sentences | below six figures the page shows what it has |
 | [Release dates](screens/calendar.png) | `/kalendarz` | by date, narrowed by publisher and subject; each date to take along; below, what came out | the reason, and the released figures |
 | [Sources and method](screens/sources.png) | `/sources` | publishers with licence and dates; how figures and sentences are made | |
 | [Terms](screens/terms.png), privacy, who runs it, accessibility, mistakes | `/zasady`, `/prywatnosc`, `/kontakt`, `/dostepnosc`, `/pomylki` | short texts; tables come from the files | |
 | [Topic](screens/topic.png), list of topics | `/tematy`, `/tematy/<name>` | what the data say, apart from what is being said | not on the site until switched on |
-| [Piece](screens/piece.png), list of pieces | `/badania`, `/badania/<name>` | text with charts of its day | not on the site without a piece |
+| [Piece](screens/piece.png), list of pieces | `/badania`, `/badania/<name>` | text with charts of its day and pictures; a draft only on a preview address | not on the site without a piece |
 | [Picture for a link](screens/share.png) | `/share/…png` | name, value, period, publisher | |
 
-Addresses that exist today stay as they are, also where they are English words: changing them would cost what search engines know. New ones are Polish at the root and English under `/en` (`/en/new`, `/en/calendar`, …). `/changes`, `/portfolio` and `/design` lead to their successors.
+Addresses that exist today stay as they are, also where they are English words: changing them would cost what search engines know. The one exception are the 16 voivodeships, whose numbers say nothing to a reader (ADR-15). New ones are Polish at the root and English under `/en` (`/en/new`, `/en/calendar`, …). `/changes`, `/portfolio` and `/design` lead to their successors.
 
 Behaviour that holds everywhere: a state has a word and never only a colour; nothing moves while loading; everything that can be pressed is at least 24 pixels high and wide, in the menu and lists 44; the page can be read with scripts switched off, then only typing, copying and the values at the pointer are missing,
 and the table has the same values.
@@ -341,15 +341,19 @@ and the table has the same values.
 | files break the form | a field is missing | build stops, last good site stays, alert names file and place | maintainer |
 | finished page has a fault | two values for one figure | the same, alert names both pages | maintainer |
 | live page has a fault after a deploy | a page does not open | version before comes back, planned builds stop, one alert | maintainer |
+| a limit of the free plan comes near | 16,000 of 20,000 files | one alert from 80 percent; above the limit the build stops | maintainer |
+| the private way to report a weakness is closed | switched off in the settings | one alert with the steps | owner |
 | nothing went live for 24 hours | clock was switched off | one alert, closes by itself after the next good build | maintainer |
 | a page breaks in the browser | a script fails | the page stays readable; [the fault page](screens/states.png) leads on | reader writes to us |
 
-One alert per cause; a repeated fault adds a line to the same issue.
+One alert per cause; a repeated fault adds a line to the same issue. Every alert ends with a link to its step in `docs/runbooks.md` (ADR-17).
 
 ### 8.4 Security and privacy
 - No input, no accounts, no server part. The key only reads and exists only in Deploy.
 - **Rules for the browser:** each page says itself which scripts belong to it, by their sums (ADR-7); from outside only the count of visits is allowed. The file `_headers` adds: no framing, no plug-ins, no guessing of file types, short referrer.
 - **Texts from files** (names, headlines) are shown as text, never as page code; links to others only with `https`.
+- **Connections** are encrypted; an address asked without encryption is led to the encrypted one by Cloudflare.
+- **Licences** of everything that reaches the reader stand in `/licences.txt`, made in every build by `scripts/after-build/legal/licences.ts`.
 - **Packages** are fixed to a version; a pull request with a known high or critical fault is refused.
 - **Name and contact of the owner** stand only in `content/owner.yaml`, entered by the owner.
 
@@ -433,6 +437,24 @@ The architect decided these; the owner can overrule any of them. Accepted ones a
 ### ADR-14 The shared design package becomes a part of the site
 - **Decision.** `packages/design` stays where it is, but is no longer released for others, and `design-release.yml` goes. Its unused components and the page `/design` go as well.
 - **Why.** The BI portal has its own (specification, "Decided by the architect").
+
+### ADR-15 A voivodeship has its name in its address
+- **Decision.** `/regions/mazowieckie` and `/en/regions/mazowieckie` take the place of `/regions/14`. The name is the official Polish one in small letters without accents, in both languages. One function of Regions gives the address; the map of the charts gets it from the page that shows it. The 16 old addresses are lines in `content/old-addresses.yaml`, laid there before the change.
+- **Why.** A number says nothing in a search result or a shared link. The redirects keep what search engines know.
+- **When.** In the last release, in one step for all 16, so that no page is half moved.
+
+### ADR-16 The limits of the free plan are measured in every deploy
+- **Decision.** `checks/live/limits.ts` counts files, the largest file, redirects, header rules and the good deploys of the month before each deploy to production. From 80 percent it opens one alert, above 100 percent of a limit on files it stops.
+- **Facts.** Free plan of Cloudflare Pages: 20,000 files, 25 MiB for a file, 2,000 fixed redirects, 100 header rules (its page on limits, read 28 December 2026).
+- **Not proven.** Its overview names 500 deploys a month on the free plan; whether deploys by script count was not tried. So this number only warns.
+
+### ADR-17 The running of the site is written down once
+- **Decision.** `docs/runbooks.md` stays the one place and gets a chapter with one heading per case of the site. `checks/live/alert.ts` puts the link to the heading into every alert, and a rule refuses an alert without a heading.
+- **Why.** Steps that nobody finds at the right moment do not help.
+
+### ADR-18 A draft lives on a preview address, pictures are made small by the browser
+- **Decision.** The line `draft: yes` in the head of a piece keeps it out of every build of main; a build of another branch shows it, marked. Pictures of a piece are written in two widths, 640 and 1280 pixels, as WebP by the browser that photographs the pictures for links.
+- **Why.** The deploy of a branch exists already and Cloudflare tells search engines not to list previews. No further package.
 
 ## 10. Quality Requirements
 
