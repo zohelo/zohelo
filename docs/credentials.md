@@ -42,8 +42,8 @@ all of them (owner's choice, 27 October 2026).
 | `SOURCE_GUS_BDL_API_KEY` | GUS BDL API key (registered: 50,000 requests a week) | api.stat.gov.pl registration | zohelo-data | — |
 | `SOURCE_GUS_BDL_WEB_LOGIN` / `_WEB_PASSWORD` | GUS BDL website account (subgroup exports) | bdl.stat.gov.pl account | zohelo-data | — |
 
-Cloudflare tokens that are not organisation secrets and must stay: `[Basin Catalog] Table
-Maintenance` and `[R2 SQL Studio]` (created and used by Cloudflare itself).
+Cloudflare token that is not an organisation secret and must stay: `[Basin Catalog] Table
+Maintenance` (created and used by Cloudflare itself).
 
 ## Checking that every credential works
 
