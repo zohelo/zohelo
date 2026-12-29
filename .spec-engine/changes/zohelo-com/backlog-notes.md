@@ -258,3 +258,7 @@ On 28 December 2026 an AI session that did not write them read the 16 new issues
 ## Corrections of 29 December 2026: the shared accessibility check
 
 scripts/a11y.mjs went when the site took the shared accessibility check of the lab. LOOK-005, LOOK-008, LOOK-010 and LOOK-013 now change only the settings, scripts/a11y.config.mjs. The list of allowed faults goes with LOOK-005, not LOOK-008: the shared check reads the whole list, so it cannot hold for one page only. Names were corrected in CHECK-001, CHECK-013 and LOOK-002. Checked by script only.
+
+## Correction of 29 December 2026: which version an undo takes
+
+Cloudflare also builds the repository itself at a push to main, without a build command, and lists the raw files as a production deployment. The undo of CHECK-008 took "the deployment before this one", which could be such a raw one. It now takes only a deployment that our own deploy made. Checked by script only.

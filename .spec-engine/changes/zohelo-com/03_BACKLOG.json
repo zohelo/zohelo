@@ -2275,7 +2275,7 @@
    "ticket_id": "CHECK-008",
    "title": "The live site is opened again after a deploy, and a broken one is undone",
    "release": 1,
-   "objective": "checks/live/after.ts opens the main pages of https://zohelo.com after a deploy to main: /, /en/, /indicators/, /regions/, /sources/ and the first indicator page of sitemap.xml. Each must answer 200, have one h1 with text and, except on / and /en/, which are filled step by step, at least 300 characters of visible text inside main; up to 24 tries, 10 seconds apart. When one fails, the script asks Cloudflare for the production deployment before this one (GET /accounts/<id>/pages/projects/zohelo/deployments) and rolls back to it (POST …/deployments/<id>/rollback), opens the same pages again, opens an issue with the label \"stops the deploy\" that names page and reason, and ends with code 1. In deploy.yml it replaces the step \"Check the site answers\" for main; a preview keeps the old step.",
+   "objective": "checks/live/after.ts opens the main pages of https://zohelo.com after a deploy to main: /, /en/, /indicators/, /regions/, /sources/ and the first indicator page of sitemap.xml. Each must answer 200, have one h1 with text and, except on / and /en/, which are filled step by step, at least 300 characters of visible text inside main; up to 24 tries, 10 seconds apart. When one fails, the script asks Cloudflare for the newest successful production deployment before this one that our own deploy made (GET /accounts/<id>/pages/projects/zohelo/deployments, deployment_trigger.type \"ad_hoc\"; one with \"github:push\" holds the raw files of the repository and is passed over) and rolls back to it (POST …/deployments/<id>/rollback), opens the same pages again, opens an issue with the label \"stops the deploy\" that names page and reason, and ends with code 1. In deploy.yml it replaces the step \"Check the site answers\" for main; a preview keeps the old step.",
    "module": "Build, checks and delivery",
    "feature": "No broken site",
    "requirements": [
@@ -2316,7 +2316,7 @@
      "then": "the deployment before is asked for and the issue names the page",
      "examples": [
       {
-       "input": "answers: /regions/ 500 in all tries; deployments [B, A]",
+       "input": "answers: /regions/ 500 in all tries; deployments [B, R, A], R with trigger \"github:push\"",
        "result": "POST rollback of A; issue \"Deploy undone: /regions/ answers 500\", label \"stops the deploy\", code 1"
       }
      ]
