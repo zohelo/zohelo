@@ -7648,7 +7648,7 @@
    "ticket_id": "CHECK-021",
    "title": "Which programs the checks really ran",
    "release": 3,
-   "objective": "\"bun checks/run.ts proof\" writes down every program file of src, scripts and checks that was loaded: in the build by a small addition to vite.config.ts (names of modules in the finished bundles), in Bun by a list of loaded modules at the end of a run. checks/parts/ran.ts puts the lists of the four shares together; the job \"check\" fails with the name of each tracked .ts, .tsx or .mjs file that no list holds. The step Accessibility writes its list too. checks/parts/ran.ts holds the files that no check can run, each with its reason: scripts/cloudflare-setup.ts (needs the keys of a deploy). Files with only types and checks/live (tried by their own proofs with a pretend site) count when a proof loads them.",
+   "objective": "\"bun checks/run.ts proof\" writes down every program file of src, scripts and checks that was loaded: in the build by a small addition to vite.config.ts (names of modules in the finished bundles), in Bun by a list of loaded modules at the end of a run. checks/parts/ran.ts puts the lists of the four shares together; the job \"check\" fails with the name of each tracked .ts, .tsx or .mjs file that no list holds. The step Accessibility writes its list too. checks/parts/ran.ts holds the files that no check can run, each with its reason; there is none today. scripts/cloudflare-setup.ts holds only settings and needs no key, so checks/proof/delivery/ran.ts loads it. Files with only types and checks/live (tried by their own proofs with a pretend site) count when a proof loads them.",
    "module": "Build, checks and delivery",
    "feature": "Tests of every part",
    "requirements": [

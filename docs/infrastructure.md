@@ -37,6 +37,10 @@ at a fixed commit, and their file holds only the settings; zohelo-data still run
 | zohelo-bi | `ops/ensure-platform.ts` | Pages project `zohelo-bi` (R2 SQL read token), Access app, domain bi.zohelo.com and its DNS |
 | zohelo-data | `ops/scheduler_trigger.py` (Ops workflow) | Worker `zohelo-scheduler`: code, cron, app credentials |
 
+Production deployments come only from our own workflows. Cloudflare's automatic production deployments from
+GitHub are switched off for zohelo, zohelo-data and
+zohelo-bi, and must stay off: they publish the raw files of the repository as the site.
+
 DNS is changed only by runs from `main`. Each change prints the previous value in the run log. In zohelo and zohelo-bi
 the run stops when an address already has an `A` or `AAAA` record: remove it by hand if nothing uses it.
 
