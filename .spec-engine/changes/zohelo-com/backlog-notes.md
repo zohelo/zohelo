@@ -261,4 +261,4 @@ scripts/a11y.mjs went when the site took the shared accessibility check of the l
 
 ## Correction of 29 December 2026: which version an undo takes
 
-Cloudflare also builds the repository itself at a push to main, without a build command, and lists the raw files as a production deployment. The undo of CHECK-008 took "the deployment before this one", which could be such a raw one. It now takes only a deployment that our own deploy made. Checked by script only.
+Cloudflare also builds the repository itself at a push to main, without a build command, and lists the raw files as a production deployment. The undo of CHECK-008 (issue 542) took "the deployment before this one", which could be such a raw one (issue 740). It now takes only a deployment that our own deploy made. Checked by script only.
