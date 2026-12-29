@@ -57,7 +57,7 @@ version of the lab are in `scripts/testers.config.mjs`. After `bun run build`:
 
 ## A site is down
 
-1. Cloudflare → Workers & Pages → the project → Deployments: the latest production deployment should be green. If not, **Rollback** to the previous deployment (one click).
+1. Cloudflare → Workers & Pages → the project → Deployments: the latest production deployment should be green and come from our own deploy. If not, **Rollback** to the newest green one before it that our own deploy made (one click). Pass over deployments that a push on GitHub started: Cloudflare made them itself, and they hold the raw files of the repository, not the site.
 2. DNS: the site's record must be a proxied CNAME to `<project>.pages.dev`; the project's Custom domains tab must show it Active.
 3. Signed-in sites: `/api/health` (data) shows whether the API sees your sign-in.
 

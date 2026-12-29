@@ -2275,7 +2275,7 @@
    "ticket_id": "CHECK-008",
    "title": "The live site is opened again after a deploy, and a broken one is undone",
    "release": 1,
-   "objective": "checks/live/after.ts opens the main pages of https://zohelo.com after a deploy to main: /, /en/, /indicators/, /regions/, /sources/ and the first indicator page of sitemap.xml. Each must answer 200, have one h1 with text and, except on / and /en/, which are filled step by step, at least 300 characters of visible text inside main; up to 24 tries, 10 seconds apart. When one fails, the script asks Cloudflare for the production deployment before this one (GET /accounts/<id>/pages/projects/zohelo/deployments) and rolls back to it (POST …/deployments/<id>/rollback), opens the same pages again, opens an issue with the label \"stops the deploy\" that names page and reason, and ends with code 1. In deploy.yml it replaces the step \"Check the site answers\" for main; a preview keeps the old step.",
+   "objective": "checks/live/after.ts opens the main pages of https://zohelo.com after a deploy to main: /, /en/, /indicators/, /regions/, /sources/ and the first indicator page of sitemap.xml. Each must answer 200, have one h1 with text and, except on / and /en/, which are filled step by step, at least 300 characters of visible text inside main; up to 24 tries, 10 seconds apart. When one fails, the script asks Cloudflare for the newest successful production deployment before this one that our own deploy made (GET /accounts/<id>/pages/projects/zohelo/deployments, deployment_trigger.type \"ad_hoc\"; one with \"github:push\" holds the raw files of the repository and is passed over) and rolls back to it (POST …/deployments/<id>/rollback), opens the same pages again, opens an issue with the label \"stops the deploy\" that names page and reason, and ends with code 1. In deploy.yml it replaces the step \"Check the site answers\" for main; a preview keeps the old step.",
    "module": "Build, checks and delivery",
    "feature": "No broken site",
    "requirements": [
@@ -2316,7 +2316,7 @@
      "then": "the deployment before is asked for and the issue names the page",
      "examples": [
       {
-       "input": "answers: /regions/ 500 in all tries; deployments [B, A]",
+       "input": "answers: /regions/ 500 in all tries; deployments [B, R, A], R with trigger \"github:push\"",
        "result": "POST rollback of A; issue \"Deploy undone: /regions/ answers 500\", label \"stops the deploy\", code 1"
       }
      ]
@@ -7648,7 +7648,7 @@
    "ticket_id": "CHECK-021",
    "title": "Which programs the checks really ran",
    "release": 3,
-   "objective": "\"bun checks/run.ts proof\" writes down every program file of src, scripts and checks that was loaded: in the build by a small addition to vite.config.ts (names of modules in the finished bundles), in Bun by a list of loaded modules at the end of a run. checks/parts/ran.ts puts the lists of the four shares together; the job \"check\" fails with the name of each tracked .ts, .tsx or .mjs file that no list holds. The step Accessibility writes its list too. checks/parts/ran.ts holds the files that no check can run, each with its reason: scripts/cloudflare-setup.ts (needs the keys of a deploy). Files with only types and checks/live (tried by their own proofs with a pretend site) count when a proof loads them.",
+   "objective": "\"bun checks/run.ts proof\" writes down every program file of src, scripts and checks that was loaded: in the build by a small addition to vite.config.ts (names of modules in the finished bundles), in Bun by a list of loaded modules at the end of a run. checks/parts/ran.ts puts the lists of the four shares together; the job \"check\" fails with the name of each tracked .ts, .tsx or .mjs file that no list holds. The step Accessibility writes its list too. checks/parts/ran.ts holds the files that no check can run, each with its reason; there is none today. scripts/cloudflare-setup.ts holds only settings and needs no key, so checks/proof/delivery/ran.ts loads it. Files with only types and checks/live (tried by their own proofs with a pretend site) count when a proof loads them.",
    "module": "Build, checks and delivery",
    "feature": "Tests of every part",
    "requirements": [
