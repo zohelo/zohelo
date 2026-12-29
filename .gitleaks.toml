@@ -1,0 +1,9 @@
+# Exceptions of the search for keys (gitleaks). Add one only after making sure that the finding is no key.
+[extend]
+useDefault = true
+
+# "key:" in the old backlog files names an entry, such as com/growth/newsletter (checked 29 Dec 2026).
+[[allowlists]]
+condition = "AND"
+paths = ['''^\.github/backlog/epics/[a-z-]+\.yaml$''']
+regexes = ['''^com/[a-z/-]+$''']

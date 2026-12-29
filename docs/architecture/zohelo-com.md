@@ -130,6 +130,6 @@ docs/decisions.md.
 | Published JSON matches the contract | valid against `kpi_latest.schema.json` and the other published schemas, for the fetched layer and for `fixtures/published/` | `fetch-published.ts` (G3) and `check.yml` | no |
 | Fixture copy follows the contract | zohelo's schema copies match zohelo-data's at a pinned commit | `check.yml` (G3) | no |
 | `main` never ships fixture numbers | deploy fails without the read key | `deploy.yml` (`--require`; `bun run build` fetches again without it, so the guarantee rests on the deploy step) | yes |
-| Workflow actions pinned to a commit | every `uses:` pinned | `check.yml`, `scripts/check-pins.sh` | yes |
+| Workflow actions pinned to a commit | every `uses:` pinned | `check.yml`, the shared safety check of rutkala-lab | yes |
 | Accessibility | no serious or critical axe-core findings on pre-rendered pages | `check.yml` (G5, zohelo-data#2499) | no |
 | Data freshness on the live site | the deployed catalog's `generated_at` equals the newest green `gold.publish` within one deploy cycle | the build writes `generated_at` into the site; a recurring Ops check compares it with the last publish (G1) | no |
