@@ -1455,6 +1455,26 @@
         ".hover\\:text-white.transition-colors[href$=\"regions\"]",
         ".hover\\:text-white.transition-colors[href$=\"sources\"]"
       ]
+    },
+    {
+      "page": "/",
+      "width": 320,
+      "rule": "reflow",
+      "impact": "serious",
+      "bug": "zohelo#584",
+      "targets": [
+        "div[title=\"37 490 000 os.\"] > .whitespace-nowrap.text-\\[length\\:var\\(--z-size-2xl\\)\\].z-figures"
+      ]
+    },
+    {
+      "page": "/ (menu open)",
+      "width": 320,
+      "rule": "reflow",
+      "impact": "serious",
+      "bug": "zohelo#584",
+      "targets": [
+        "div[title=\"37 490 000 os.\"] > .whitespace-nowrap.text-\\[length\\:var\\(--z-size-2xl\\)\\].z-figures"
+      ]
     }
   ]
 }

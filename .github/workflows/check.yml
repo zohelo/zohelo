@@ -63,6 +63,6 @@ jobs:
       - name: Accessibility (WCAG 2.2 AA, keyboard focus, 320 px)
         # The shared check of the lab with its own browser and rules. Fails on serious or critical elements not in
         # scripts/a11y-baseline.json and on pages that did not load; the summary has the counts by rule and page.
-        uses: rutkala-lab/spec-engine-template/accessibility@5b88e720b7dc2a4f0190e4390286ff99b75e5464 # v1.0.0 of the accessibility check
+        uses: rutkala-lab/spec-engine-template/accessibility@3a2b9425455a7cc723e1b863e1aa2684ad59d5c4 # v1.0.0 of the accessibility check
         with:
           config: scripts/a11y.config.mjs
