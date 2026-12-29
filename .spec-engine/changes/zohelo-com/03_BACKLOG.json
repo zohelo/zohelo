@@ -25,7 +25,6 @@
     "checks/proof/delivery/runner.ts"
    ],
    "read": [
-    "scripts/a11y.mjs",
     "scripts/fetch-published.ts",
     "vite.config.ts",
     "react-router.config.ts"
@@ -1716,7 +1715,7 @@
    "ticket_id": "LOOK-013",
    "title": "The accessibility check finds its pages in the finished site",
    "release": 1,
-   "objective": "scripts/a11y.config.mjs names fixed addresses of autumn, so each page that goes would break it. It now looks into build/client: one page of each folder of the first and second level, in both languages, without a list by hand: the page that scripts/a11y-baseline.json names, as long as it exists, else the first one. The menu is opened by \"header button[aria-label], header summary\", whichever is there. The allowed faults of scripts/a11y-baseline.json hold for a kind of page: what is allowed for one page below a folder is allowed for the page that is opened in its place, with the same width, rule and elements. Each entry of that list has page, width, rule and targets; the list itself is too long to read and need not be read.",
+   "objective": "The check itself is the shared accessibility check of the lab, which .github/workflows/check.yml starts; the site has only its settings. scripts/a11y.config.mjs names fixed addresses of autumn, so each page that goes would break it. It now looks into build/client: one page of each folder of the first and second level, in both languages, without a list by hand: the page that scripts/a11y-baseline.json names, as long as it exists, else the first one in the order of the alphabet. A page that is opened in the place of a named one gets that one's name in the field name, so the allowed faults of the list hold for it too. The page for a wrong address stays in the list. The menu is opened by \"header button[aria-label], header summary\", whichever is there. In the list of allowed faults each entry has page, width, rule and targets; it is too long to read and need not be read.",
    "module": "Look and accessibility",
    "feature": "Usable by everybody",
    "requirements": [
@@ -1726,8 +1725,7 @@
     "CHECK-003"
    ],
    "target_files": [
-    "scripts/a11y.config.mjs",
-    "scripts/a11y.mjs"
+    "scripts/a11y.config.mjs"
    ],
    "new_files": [],
    "read": [
@@ -1735,43 +1733,42 @@
    ],
    "uses": [
     "tool: typescript",
-    "tool: bun",
-    "package: @axe-core/playwright"
+    "tool: axe-core"
    ],
    "acceptance_criteria_gherkin": [
     {
      "id": "S-LOOK-013-1",
      "given": "the site of today",
-     "when": "node scripts/a11y.mjs runs",
-     "then": "it opens a page of every kind and finds no fault that is not allowed",
+     "when": "the field pages of the settings is read",
+     "then": "it holds a page of every kind",
      "examples": [
       {
-       "input": "list of opened addresses",
+       "input": "list of addresses",
        "result": "holds /, /indicators/, one page below it, /regions/, one page below it, /sources/ and their English pages"
       }
      ]
     },
     {
      "id": "S-LOOK-013-2",
-     "given": "a page is removed",
-     "when": "the check runs",
-     "then": "it opens the pages that are left and does not fail",
+     "given": "the page that the list of allowed faults names is removed",
+     "when": "the field pages is read",
+     "then": "the first page that is left stands there under the old name",
      "examples": [
       {
-       "input": "build/client/portfolio deleted",
-       "result": "no \"HTTP 404\""
+       "input": "build/client/regions/14 deleted",
+       "result": "a page below /regions/ with the name \"/regions/14\", no path /regions/14"
       }
      ]
     },
     {
      "id": "S-LOOK-013-3",
      "given": "a menu as a details element",
-     "when": "the check runs",
-     "then": "it is opened",
+     "when": "the entry \"/ (menu open)\" is opened",
+     "then": "the menu is opened",
      "examples": [
       {
        "input": "header summary in place of the button",
-       "result": "the menu is open when the page is read"
+       "result": "the field open finds the summary"
       }
      ]
     }
@@ -2796,7 +2793,7 @@
      "examples": [
       {
        "input": "bun run rules",
-       "result": "\"repo delivery/size: ok\"; the longest is scripts/a11y.mjs"
+       "result": "\"repo delivery/size: ok\""
       }
      ]
     }
@@ -4829,7 +4826,7 @@
      "then": "it opens no missing page",
      "examples": [
       {
-       "input": "node scripts/a11y.mjs",
+       "input": "the pages of scripts/a11y.config.mjs",
        "result": "no \"/design\""
       }
      ]
@@ -5495,7 +5492,7 @@
    "ticket_id": "LOOK-005",
    "title": "The accessibility check opens every kind of page",
    "release": 2,
-   "objective": "The check of LOOK-013 opens each of its pages at 320, 390 and 1440 pixels, with scripts, and the page for a wrong address. The rules are those of WCAG 2.2 AA in axe-core. The list of allowed faults of autumn, scripts/a11y-baseline.json, holds only for /changes, the last old page: a fault on any other page fails, whether it stands in the list or not. The list goes with LOOK-008.",
+   "objective": "The check itself is the shared accessibility check of the lab, which .github/workflows/check.yml starts; the site has only its settings. scripts/a11y.config.mjs asks for each of its pages (LOOK-013) and the page for a wrong address at 320, 390 and 1440 pixels. The rules are those of WCAG 2.2 AA in axe-core, which the shared check takes when the settings name no others. The list of allowed faults of autumn, scripts/a11y-baseline.json, is removed, and with it the names that LOOK-013 took from it: a fault on any page fails. Only /changes, the last old page, and /en/changes switch off the three rules they break, in their field off with the reason \"old page, goes in release 3\": color-contrast, label-content-name-mismatch and target-size. This exception goes with LOOK-008.",
    "module": "Look and accessibility",
    "feature": "Usable by everybody",
    "requirements": [
@@ -5510,15 +5507,13 @@
     "FRAME-009"
    ],
    "target_files": [
-    "scripts/a11y.config.mjs",
-    "scripts/a11y.mjs"
+    "scripts/a11y.config.mjs"
    ],
    "new_files": [],
    "read": [],
    "uses": [
     "tool: typescript",
-    "tool: bun",
-    "package: @axe-core/playwright"
+    "tool: axe-core"
    ],
    "acceptance_criteria_gherkin": [
     {
@@ -5541,24 +5536,26 @@
      "examples": [
       {
        "input": "one button without text",
-       "result": "\"button-name\" at /sources/, code 1"
+       "result": "\"a11y button-name\" at /sources/, code 1"
       }
      ]
     },
     {
      "id": "S-LOOK-005-3",
-     "given": "a fault that the old list allows, on a new page",
+     "given": "a fault that the list of autumn allowed",
      "when": "the check runs",
      "then": "it fails",
      "examples": [
       {
-       "input": "color-contrast on /sources/, listed for /sources/",
-       "result": "\"color-contrast\" at /sources/, code 1"
+       "input": "color-contrast on /sources/",
+       "result": "\"a11y color-contrast\" at /sources/, code 1"
       }
      ]
     }
    ],
-   "remove": [],
+   "remove": [
+    "scripts/a11y-baseline.json"
+   ],
    "divide": [],
    "started_by": []
   },
@@ -9872,9 +9869,9 @@
   },
   {
    "ticket_id": "LOOK-008",
-   "title": "The list of allowed accessibility faults goes",
+   "title": "The last allowed accessibility faults go",
    "release": 4,
-   "objective": "The last old page went in release 3. scripts/a11y-baseline.json is removed; scripts/a11y.mjs allows no fault.",
+   "objective": "The last old page went in release 3. scripts/a11y.config.mjs loses the exception for /changes and /en/changes that LOOK-005 made, so no page switches off a rule and no fault is allowed.",
    "module": "Look and accessibility",
    "feature": "Usable by everybody",
    "requirements": [
@@ -9884,46 +9881,41 @@
     "LOOK-005"
    ],
    "target_files": [
-    "scripts/a11y.mjs"
-   ],
-   "new_files": [],
-   "read": [
     "scripts/a11y.config.mjs"
    ],
+   "new_files": [],
+   "read": [],
    "uses": [
     "tool: typescript",
-    "tool: bun",
-    "package: @axe-core/playwright"
+    "tool: axe-core"
    ],
    "acceptance_criteria_gherkin": [
     {
      "id": "S-LOOK-008-1",
-     "given": "all kinds of pages",
-     "when": "the check runs",
-     "then": "there is no fault",
+     "given": "the settings after the change",
+     "when": "all pages in them are read",
+     "then": "none has the field off",
      "examples": [
       {
-       "input": "node scripts/a11y.mjs",
-       "result": "\"0 faults\", code 0"
+       "input": "scripts/a11y.config.mjs",
+       "result": "0 pages with the field off, no \"/changes\" in the file"
       }
      ]
     },
     {
      "id": "S-LOOK-008-2",
      "given": "one fault",
-     "when": "the check runs",
+     "when": "the shared check runs",
      "then": "it fails",
      "examples": [
       {
        "input": "a picture without a text",
-       "result": "\"image-alt\", code 1"
+       "result": "\"a11y image-alt\", code 1"
       }
      ]
     }
    ],
-   "remove": [
-    "scripts/a11y-baseline.json"
-   ],
+   "remove": [],
    "divide": [],
    "started_by": []
   },
@@ -10064,7 +10056,7 @@
    "ticket_id": "LOOK-010",
    "title": "The accessibility check opens the dark appearance too",
    "release": 4,
-   "objective": "The check opens each kind of page once more with a dark device at 390 and 1440 pixels. checks/proof/look/dark.ts looks for a colour that is the same in both and stands on text, lines of charts or steps of the map.",
+   "objective": "scripts/a11y.config.mjs lists each kind of page once more for a dark device: field context with colorScheme \"dark\", widths 390 and 1440, and the word \"dark\" after its name. checks/proof/look/dark.ts looks for a colour that is the same in both and stands on text, lines of charts or steps of the map.",
    "module": "Look and accessibility",
    "feature": "Dark appearance",
    "requirements": [
@@ -10076,7 +10068,6 @@
    ],
    "target_files": [
     "scripts/a11y.config.mjs",
-    "scripts/a11y.mjs",
     "checks/proof/look/dark.ts"
    ],
    "new_files": [
@@ -10087,8 +10078,8 @@
    ],
    "uses": [
     "tool: typescript",
-    "tool: bun",
-    "package: @axe-core/playwright"
+    "tool: axe-core",
+    "tool: playwright"
    ],
    "acceptance_criteria_gherkin": [
     {
@@ -10098,8 +10089,8 @@
      "then": "there is no fault of contrast",
      "examples": [
       {
-       "input": "node scripts/a11y.mjs",
-       "result": "no \"color-contrast\""
+       "input": "the shared check with scripts/a11y.config.mjs",
+       "result": "no \"a11y color-contrast\""
       }
      ]
     },
