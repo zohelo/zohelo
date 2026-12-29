@@ -53,8 +53,11 @@ jobs:
       - name: Build
         run: bun run build
       - name: Cloudflare setup (Pages project; domains and DNS on main)
-        run: |
-          if [ "$BRANCH" = main ]; then bun scripts/cloudflare-setup.ts --switch-dns; else bun scripts/cloudflare-setup.ts; fi
+        # The shared program of the lab; scripts/cloudflare-setup.ts holds only the settings.
+        uses: rutkala-lab/spec-engine-template/cloudflare@b78384246f05331b50f22514b549c8722bc357d3 # v1.1.0 of the Cloudflare setup
+        with:
+          config: scripts/cloudflare-setup.ts
+          live: ${{ github.ref == 'refs/heads/main' }}
       - name: Deploy
         # wrangler from the lockfile (devDependency), never a floating bunx download.
         run: |
@@ -85,6 +88,14 @@ jobs:
         run: >-
           gh release create "site-$(date -u +%Y%m%d-%H%M)" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA"
           --title "zohelo.com $(date -u +%Y-%m-%d)" --generate-notes
+      - name: Every address is right and nothing else deploys the site (production)
+        # Red when Cloudflare publishes main from Git beside this workflow; says where to switch that off.
+        if: github.ref == 'refs/heads/main'
+        uses: rutkala-lab/spec-engine-template/cloudflare@b78384246f05331b50f22514b549c8722bc357d3 # v1.1.0 of the Cloudflare setup
+        with:
+          config: scripts/cloudflare-setup.ts
+          live: "true"
+          after: "true"
 
   # A failed or cancelled scheduled rebuild opens, or comments on, an `alert` issue (mandatory element Y3), so
   # GitHub e-mails the owner. Pushes and manual runs have someone watching them.

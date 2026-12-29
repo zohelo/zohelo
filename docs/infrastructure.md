@@ -26,17 +26,19 @@ Mail for zohelo.com is Zoho Mail (MX, SPF, DKIM and DMARC records in the zone); 
 
 ## Setup as code
 
-Each deploy runs its repository's setup script before deploying. The scripts are idempotent:
-they create what is missing and correct what drifted.
+Each deploy sets up Cloudflare before deploying: it creates what is missing and corrects what drifted.
+zohelo and zohelo-bi use the [shared Cloudflare setup of the lab](https://github.com/rutkala-lab/spec-engine-template/tree/main/cloudflare)
+at a fixed commit, and their file holds only the settings; zohelo-data still runs its own script.
 
-| Repository | Script | What it manages |
+| Repository | Settings or script | What it manages |
 |---|---|---|
 | zohelo | `scripts/cloudflare-setup.ts` | Pages project `zohelo`; on main: domains zohelo.com and www, their DNS records |
 | zohelo-data | `portal/cloudflare_setup.py` | Pages project `zohelo-data` (R2 bindings, signing key, allowed emails, Access team domain), Access app; on main: domain data.zohelo.com and its DNS |
 | zohelo-bi | `ops/ensure-platform.ts` | Pages project `zohelo-bi` (R2 SQL read token), Access app, domain bi.zohelo.com and its DNS |
 | zohelo-data | `ops/scheduler_trigger.py` (Ops workflow) | Worker `zohelo-scheduler`: code, cron, app credentials |
 
-DNS is changed only by runs from `main`. Each change prints the previous value in the run log.
+DNS is changed only by runs from `main`. Each change prints the previous value in the run log. In zohelo and zohelo-bi
+the run stops when an address already has an `A` or `AAAA` record: remove it by hand if nothing uses it.
 
 ## Workers
 

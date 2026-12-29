@@ -43,8 +43,9 @@ Extra firings are harmless: the scheduler only dispatches runs that are due.
 ## Add a new product
 
 1. Create repository `zohelo/zohelo-<name>` (public, so organisation secrets reach it).
-2. Copy zohelo-bi's `ops/ensure-platform.ts` and `.github/workflows/deploy.yml`; change the project name and domain.
-3. First push deploys a preview; merge to `main` attaches `<name>.zohelo.com`.
+2. Write its settings file and the deploy steps as the [shared Cloudflare setup](https://github.com/rutkala-lab/spec-engine-template/tree/main/cloudflare)
+   describes. A new site starts as a Worker, not as a Pages project.
+3. With sign-in, the first deploy is the one from `main`: a preview is refused until the sign-in stands.
 4. Add the product to [architecture.md](architecture.md) and [infrastructure.md](infrastructure.md).
 
 ## Let test users try the site
