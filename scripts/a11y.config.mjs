@@ -1,4 +1,4 @@
-// zohelo.com pages for the accessibility check (scripts/a11y.mjs, zohelo-data#2499): the pre-rendered
+// zohelo.com pages for the shared accessibility check of the lab (rutkala-lab/spec-engine-template, accessibility/): the pre-rendered
 // build in build/client, every route in Polish and English, the 404 page and the mobile menu.
 // Portfolio case studies are taken from the build, so each one is checked as soon as it exists.
 import { existsSync, readdirSync } from 'node:fs';
