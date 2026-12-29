@@ -7,6 +7,8 @@ Rules of this text: written only from the [input](input.md); every feature names
 Nothing is filled in from general knowledge. WS numbers are statements of the behaviour record (`.spec-engine/brownfield/`), Y numbers its mandatory elements, O and D numbers
 decisions, § numbers sections of the input. States are those of 27 Dec 2026. Nobody approves this text: it names the parts to be researched.
 
+Closed again on 29 December 2026, because one named file was gone: the accessibility check now comes from the lab, and the site keeps only its settings.
+
 ## 1. Introduction
 
 ### 1.1 Purpose
@@ -126,7 +128,7 @@ Kind: core. Purpose: one calm look that everybody can use, on a phone first.
 | 5.5 | Dark appearance | not built | D21 |
 | 5.6 | Own design or that of the BI portal | `[UNRESOLVED]` | §10 |
 
-Source: existing packages/design, existing src/index.css, existing scripts/a11y.mjs, issue #435, issue #107, issue #25, issue #350
+Source: existing packages/design, existing src/index.css, existing scripts/a11y.config.mjs, issue #435, issue #107, issue #25, issue #350
 
 ## Module: Legal and privacy
 Kind: core. Purpose: the site may stand in public, and readers know who runs it and what they may use.
