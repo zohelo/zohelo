@@ -28,7 +28,7 @@ jobs:
           persist-credentials: false
       - name: Get the check of the lab
         env:
-          LINE_COMMIT: 7256194c33cfbcd23d0f7970f173f6599b4bb800
+          LINE_COMMIT: 0e1fb638220652528596fad1a80fed2651604bad
           LINE: ${{ runner.temp }}/line
         run: |
           set -euo pipefail

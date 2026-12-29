@@ -16,6 +16,15 @@
     },
     "questions": {
       "seal": "6266a31c19cce70fddcb05d66cdd6b0d557db6f28140e6a076e0cf1af70ad322"
+    },
+    "specification": {
+      "seal": "c027b121f91e62f0e0f1bdb10a82d8d26854cba72b00e9760a6bb033805be04e",
+      "decision": {
+        "what": "The specification of zohelo.com with 124 requirements is complete",
+        "why": "A second reader compared it with the owner's own words and no point is unmet; FRA-11, LOO-08, BLD-10 and SHR-03 close what was missing",
+        "link": "https://github.com/zohelo/zohelo/issues/749",
+        "date": "2026-12-30"
+      }
     }
   }
 }
