@@ -126,7 +126,7 @@ Kind: core. Purpose: one calm look that everybody can use, on a phone first.
 | 5.5 | Dark appearance | not built | D21 |
 | 5.6 | Own design or that of the BI portal | `[UNRESOLVED]` | §10 |
 
-Source: existing packages/design, existing src/index.css, existing scripts/a11y.mjs, issue #435, issue #107, issue #25, issue #350
+Source: existing packages/design, existing src/index.css, existing scripts/a11y.config.mjs, issue #435, issue #107, issue #25, issue #350
 
 ## Module: Legal and privacy
 Kind: core. Purpose: the site may stand in public, and readers know who runs it and what they may use.
