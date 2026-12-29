@@ -15,7 +15,7 @@ diagrams those of C4. What a script can check is in [design.json](design.json): 
 ## 1. Introduction and Goals
 
 ### 1.1 Requirements overview
-16 parts and 120 requirements in [01_SRS.md](01_SRS.md): 21 are built, 50 change, 49 are new. For each feature [feasibility.md](feasibility.md) says whether it is built, reused from another product of ours or taken from others. The way the site is made stays: ready pages, built from published files.
+16 parts and 124 requirements in [01_SRS.md](01_SRS.md): 21 are built, 50 change, 53 are new. For each feature [feasibility.md](feasibility.md) says whether it is built, reused from another product of ours or taken from others. The way the site is made stays: ready pages, built from published files.
 
 ### 1.2 Quality goals, ranked
 
@@ -136,8 +136,8 @@ Core parts depend only on core parts. The full list of files is in `design.json`
 | Published data | reads the files, compares them with the form, keeps out what has no terms, gives one figure for indicator, area and period | `src/published.ts`, `src/licenceGate.ts`, `scripts/fetch-published.ts` | `src/data`, `content/known-pages.json` |
 | Trust in a number | names, periods, units, changes in words; line of the source; marks | `packages/design/src/format.ts`, `SourceFooter.tsx` | `src/trust` |
 | Charts | lines, bars, small line, map, table behind each | `packages/design/src/visuals`, `src/components/*Chart*` | `src/charts`, `scripts/borders.ts`, `content/bi.yaml` |
-| Frame and finding | header, path, footer, languages, addresses, marks for search engines, finding by typing | `src/root.tsx`, `src/seo.ts`, `src/i18n`, `src/site.config.ts` | `src/frame`, `content/old-addresses.yaml` |
-| Look and accessibility | one list of colours, letters and sizes; accessibility checks | `packages/design`, `scripts/a11y*` | `src/look`, `public/icon.svg` |
+| Frame and finding | header, path, footer, languages, addresses, marks for search engines, finding by typing, list of products | `src/root.tsx`, `src/seo.ts`, `src/i18n`, `src/site.config.ts` | `src/frame`, `content/old-addresses.yaml`, `content/products.yaml` |
+| Look and accessibility | one list of colours, letters and sizes; accessibility checks; trials with screen readers | `packages/design`, `scripts/a11y*` | `src/look`, `public/icon.svg`, `checks/listen` |
 | Legal and privacy | terms, privacy, who runs it, mistakes, rules for the browser | `COPYRIGHT`, `public/_headers` | `src/legal`, `content/owner.yaml`, `content/mistakes.yaml`, `docs/first-release.md` |
 | Build, checks and delivery | build, checks, deploy, undo, watch | `.github/workflows`, `scripts` | `checks/run.ts`, `checks/parts`, `checks/live`, `checks/files`, `content/visits.yaml`, `content/end.yaml` |
 
@@ -150,8 +150,8 @@ A module may use every core part and the modules named here. No core part may us
 | Module | Today | New places | May also use |
 | :--- | :--- | :--- | :--- |
 | Home | `src/App.tsx`, `src/routes/home.tsx`, parts of `src/growth` | `src/home` | New figures, Topics, Indicators, Regions, Release calendar, Research pieces |
-| New figures in words | `src/routes/changes.tsx`, `src/growth/rss.ts` | `src/new` | |
-| Topics | none | `src/topics` | New figures, Indicators, Release calendar |
+| New figures in words | `src/routes/changes.tsx`, `src/growth/rss.ts` | `src/new` | Sharing |
+| Topics | none | `src/topics`, `content/topics.yaml` | New figures, Indicators, Release calendar |
 | Indicators | `src/indicators`, `src/routes/indicator*.tsx` | `src/indicators/parts` | New figures, Regions, Release calendar, Sharing |
 | Regions | `src/regions`, `src/routes/region*.tsx` | `src/regions/parts` | New figures, Sharing |
 | Release calendar | `scripts/calendar.ts`, `SubscribeCalendar.tsx` | `src/calendar` | New figures |
@@ -205,14 +205,15 @@ A part adds something by a file in its own folder. Nothing central has to be cha
 | a file made after the pages | `scripts/after-build/<part>/<name>.ts` with a function `write` that gets the folder of finished pages | the build |
 | a rule for the repository | `checks/repo/<part>/<name>.ts` with a function `check` that returns faults | the check of a pull request |
 | a rule for finished pages | `checks/site/<part>/<name>.ts` with a function `check` that gets the folder of finished pages and returns faults | the check of a pull request, and every build before it goes live |
-| a proof in a browser | `checks/proof/<part>/<name>.ts` with a function `prove` that gets an open browser | the check of a pull request |
+| a proof of one issue | `checks/proof/<part>/<name>.mjs`, a program of its own, started with `node`; it takes `build` and `open` from `checks/parts` and prints one line for each case, `ok` or `FAILED` with the number of the scenario (ADR-19) | the check of a pull request |
+| what several proofs share | `checks/proof/worlds/<name>.mjs` | the proofs |
 | a daily comparison | `checks/daily/<part>/<name>.ts` | Watch |
 | stored published files, good or broken | `checks/files/<name>/files.json`, one file from path to content, at most 1 MB | the proofs |
 | a mistake of ours | a line in `content/mistakes.yaml` | the page of mistakes |
 | a piece | `content/pieces/<name>.pl.md`, `<name>.en.md`, `<name>.json` with the figures of its charts, `<name>/` with its pictures | the page of pieces |
 | an old address | a line in `content/old-addresses.yaml` | the file of redirects |
 
-`checks/run.ts <kind>` finds and starts all files of a kind and prints every fault with file and line.
+`checks/run.ts <kind>` finds and starts all files of a kind and prints every fault with file and line. The files in `checks/proof` are written by the architect before the issue is built, all others with the issue that needs them.
 
 ## 6. Runtime View
 
@@ -284,7 +285,7 @@ A pull request is checked without any key, on stored files. After the merge the 
 | GitHub Actions: Watch | every hour the main pages; every day the comparison of the form, the age of the last build and known faults in packages | the newest `main` |
 | Cloudflare Pages | `zohelo.com`, `www.zohelo.com` | Deploy |
 
-**What needs the owner's hand, once each:** the name and email in `content/owner.yaml` (LEG-04); the rule for `main` in the settings of GitHub (BLD-03); switching on the count of visits at Cloudflare (BLD-09). Nothing else waits for these.
+**What needs the owner's hand, once each:** switching the topics on (TOP-05); the name and email in `content/owner.yaml` (LEG-04); the rule for `main` in the settings of GitHub (BLD-03); switching on the count of visits at Cloudflare (BLD-09). Nothing else waits for these.
 All allowed names of keys are in `design.json`; a new one is the owner's decision.
 
 ## 8. Crosscutting Concepts
@@ -296,16 +297,17 @@ Pictures: [`screens/`](screens).
 | Screen | Address (Polish; English under `/en`) | Shows and does | When something is missing |
 | :--- | :--- | :--- | :--- |
 | [Home](screens/home.png), [on a phone](screens/home-phone.png) | `/` | topics when there are any, eight newest sentences, next five releases, six key figures, one line to the regions | a block without content is not there |
-| [New figures](screens/new.png) | `/nowe-dane` | sentences of 45 days, newest first; feed and calendar file | says so and names the next release |
-| [Indicators](screens/indicators.png) | `/indicators` | all by subject with newest value; typing shortens the list | [no name fits: subjects](screens/states.png) |
+| [New figures](screens/new.png), [on a phone](screens/new-phone.png) | `/nowe-dane` | sentences of 45 days, newest first, each with a ready post to open: text, picture, address; feed and calendar file | says so and names the next release |
+| [Indicators](screens/indicators.png), [on a phone](screens/indicators-phone.png) | `/indicators` | all by subject with newest value; typing shortens the list | [no name fits: subjects](screens/states.png) |
 | [Indicator](screens/indicator.png), [on a phone](screens/indicator-phone.png) | `/indicators/<name>` | sentence, value, chart with the EU, table, definition, publisher, dates, line to quote, other publishers; below them ranking and map where 16 values exist | each part without data is left out; [withdrawn](screens/states.png) |
 | [Regions](screens/regions.png), [on a phone](screens/regions-phone.png) | `/regions`, `/regions/wskaznik/<name>` | sentence, choice of indicator, map beside ranking | a count has the ranking only |
-| [Voivodeship](screens/profile.png) | `/regions/<name>`, until release 6 `/regions/<number>` | all figures with rank, Poland and neighbours; one chart; sentences | below six figures the page shows what it has |
-| [Release dates](screens/calendar.png) | `/kalendarz` | by date, narrowed by publisher and subject; each date to take along; below, what came out | the reason, and the released figures |
-| [Sources and method](screens/sources.png) | `/sources` | publishers with licence and dates; how figures and sentences are made | |
-| [Terms](screens/terms.png), privacy, who runs it, accessibility, mistakes | `/zasady`, `/prywatnosc`, `/kontakt`, `/dostepnosc`, `/pomylki` | short texts; tables come from the files | |
-| [Topic](screens/topic.png), list of topics | `/tematy`, `/tematy/<name>` | what the data say, apart from what is being said | not on the site until switched on |
-| [Piece](screens/piece.png), list of pieces | `/badania`, `/badania/<name>` | text with charts of its day and pictures; a draft only on a preview address | not on the site without a piece |
+| [Voivodeship](screens/profile.png), [on a phone](screens/profile-phone.png) | `/regions/<name>`, until release 6 `/regions/<number>` | all figures with rank, Poland and neighbours; one chart; sentences | below six figures the page shows what it has |
+| [Release dates](screens/calendar.png), [on a phone](screens/calendar-phone.png) | `/kalendarz` | by date, narrowed by publisher and subject; each date to take along; below, what came out | the reason, and the released figures |
+| [Sources and method](screens/sources.png), [on a phone](screens/sources-phone.png) | `/sources` | publishers with licence and dates; how figures and sentences are made | |
+| [Terms](screens/terms.png), [on a phone](screens/terms-phone.png), privacy, who runs it, accessibility, mistakes | `/zasady`, `/prywatnosc`, `/kontakt`, `/dostepnosc`, `/pomylki` | short texts; tables come from the files | |
+| [Topic](screens/topic.png), [on a phone](screens/topic-phone.png), [list of topics](screens/topics.png), [on a phone](screens/topics-phone.png) | `/tematy`, `/tematy/<name>` | what the data say, apart from what is being said | not on the site until switched on |
+| [Piece](screens/piece.png), [on a phone](screens/piece-phone.png), list of pieces | `/badania`, `/badania/<name>` | text with charts of its day and pictures; a ready post at its end; a draft only on a preview address | not on the site without a piece |
+| [All products](screens/products.png), [on a phone](screens/products-phone.png) | `/produkty` | every product of zohelo, grouped by what it is for, one line each; one that asks to sign in is marked and has no link | a product that ended is taken out of the list |
 | [Picture for a link](screens/share.png) | `/share/…png` | name, value, period, publisher | |
 
 Addresses that exist today stay as they are, also where they are English words: changing them would cost what search engines know. The one exception are the 16 voivodeships, whose numbers say nothing to a reader (ADR-15). New ones are Polish at the root and English under `/en` (`/en/new`, `/en/calendar`, …). `/changes`, `/portfolio` and `/design` lead to their successors.
@@ -363,10 +365,10 @@ who see colours differently and for contrast. Map: four steps of one colour. Col
 
 **Language.** Words of a page stand in both languages side by side in its part. Names of indicators and areas come from the files.
 
-**Accessibility.** WCAG 2.2 AA is checked by script on every kind of page at 320, 390 and 1440 pixels. What a script can't see (order, meaning, a screen reader) is tried by hand once per release and the result stands on the page about accessibility.
+**Accessibility.** WCAG 2.2 AA is checked by script on every kind of page at 320, 390 and 1440 pixels. What screen readers say is tried by script with NVDA on Windows and VoiceOver on macOS when pages or charts change (ADR-20). What neither sees (order, meaning) is tried by hand once per release. The results stand on the page about accessibility.
 
 ### 8.6 How a part is proven
-Three kinds, all started by `checks/run.ts`:
+Three kinds, all in `checks/proof` and started by `checks/run.ts`:
 1. **Finished pages:** the site is built from stored files (`checks/files/base/files.json`) and read by a program: exact figures, words, links, no empty block. This is the usual proof, because the page is the product.
 2. **Browser:** only for what happens in a browser: values at the pointer, typing, copying, width, accessibility, speed.
 3. **Broken files:** a build from a broken copy has to stop with the right message.
@@ -455,6 +457,19 @@ The architect decided these; the owner can overrule any of them. Accepted ones a
 ### ADR-18 A draft lives on a preview address, pictures are made small by the browser
 - **Decision.** The line `draft: yes` in the head of a piece keeps it out of every build of main; a build of another branch shows it, marked. Pictures of a piece are written in two widths, 640 and 1280 pixels, as WebP by the browser that photographs the pictures for links.
 - **Why.** The deploy of a branch exists already and Cloudflare tells search engines not to list previews. No further package.
+
+### ADR-19 A proof is a program of its own, started with node
+- **Decision.** The proofs in `checks/proof` end in `.mjs` and run alone with `node`. `checks/run.ts proof` starts each one and passes its lines on.
+- **Why.** The line that builds the issues runs the proof of one issue before and after the code is written, and it knows only programs for `node` and `python3`. With `.ts` it took every proof for a file that the coder writes.
+- **Consequence.** `build` and `open` stay in TypeScript; Node 24 reads them as they are, so they use no TypeScript that needs translating.
+
+### ADR-20 Screen readers are tried as in the BI portal
+- **Decision.** `checks/listen` holds the trials and is not part of the packages of the site. A workflow of its own starts it with Guidepup on Windows (NVDA) and macOS (VoiceOver) when pages or charts change, and keeps the spoken words. A fault makes that run red, but does not hold back a merge until the trials have been steady for two weeks.
+- **Why.** The BI portal does the same and the way is known. Machines of GitHub for Windows and macOS are free for a public repository.
+
+### ADR-21 Topics are switched on by one line, posts are only made ready
+- **Decision.** `content/topics.yaml` says `show: no`. The parts appear only when it says `yes` and the published files hold topics. Ready posts are made from the sentence, its address and the picture for links. No program of the site posts anything and there is no key for a network.
+- **Why.** The owner switches the topics on (TOP-05) and has no account at a network connected (SHR-03).
 
 ## 10. Quality Requirements
 

@@ -26,8 +26,10 @@ Part of step 6 of the design order. For each feature of the [specification](01_S
 - Frame and finding: Found by search engines | build | exists; short scripts after the build
 - Frame and finding: Old addresses | build | a list of lines in the form that Cloudflare Pages reads
 - Frame and finding: Find by typing | build | some hundred names need no search service
+- Frame and finding: The other products of zohelo | build | a list of a few lines and one page
 - Look and accessibility: One look | build | our own list of colours and sizes
 - Look and accessibility: Usable by everybody | take axe-core | the usual rules for a check by script, in use today | MPL-2.0 | none | https://www.npmjs.com/package/axe-core
+- LOO-08 | take Guidepup | drives NVDA and VoiceOver by script, in use in the BI portal | MIT | none for a public repository | https://github.com/guidepup/guidepup
 - Look and accessibility: On every screen | take Playwright | opens the pages in a browser at three widths, in use today | Apache-2.0 | none | https://www.npmjs.com/package/playwright
 - Look and accessibility: Name and mark | build | our own mark
 - Look and accessibility: Dark appearance | build | a second list of values
@@ -39,6 +41,7 @@ Part of step 6 of the design order. For each feature of the [specification](01_S
 - Legal and privacy: Report an error | take GitHub private vulnerability reporting | a report about a weakness must reach the owner alone, without a mailbox of our own; errors in figures go by an ordinary link for mail | service, terms of GitHub | none | https://docs.github.com/en/code-security/security-advisories/working-with-repository-security-advisories/configuring-private-vulnerability-reporting-for-a-repository
 - Build, checks and delivery: Built by itself | take GitHub Actions | runs the build by the clock, in use today | service, terms of GitHub | none for a public repository | https://docs.github.com/en/billing/concepts/product-billing/github-actions
 - Build, checks and delivery: Nothing unchecked | build | one program that starts our own checks
+- Build, checks and delivery: Documents without dead links | build | a short script that follows the links inside the repository and asks for the others
 - Build, checks and delivery: No broken site | build | short scripts; the version before is kept by Cloudflare Pages
 - Build, checks and delivery: Tests of every part | build | our own checks
 - Build, checks and delivery: Light pages | build | a script that adds up the files of a page
@@ -78,6 +81,7 @@ Part of step 6 of the design order. For each feature of the [specification](01_S
 - Research pieces: Charts inside a text | build | our own charts with stored figures; pictures are made small by the browser that the checks use anyway
 - Sharing and quoting: Picture for a link | build | photographed from a page by the browser that the checks use anyway (ADR-9)
 - Sharing and quoting: Line to quote | build | a line of text and a button
+- Sharing and quoting: Ready posts | build | the sentence, its address and the picture for links exist already
 - USE-01 | build | proven by the trial with five people
 - USE-02 | build | proven by pages in three kinds of browser
 - USE-03 | build | our own words
