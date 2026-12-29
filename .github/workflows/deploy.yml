@@ -53,8 +53,11 @@ jobs:
       - name: Build
         run: bun run build
       - name: Cloudflare setup (Pages project; domains and DNS on main)
-        run: |
-          if [ "$BRANCH" = main ]; then bun scripts/cloudflare-setup.ts --switch-dns; else bun scripts/cloudflare-setup.ts; fi
+        # The shared program of the lab; scripts/cloudflare-setup.ts holds only the settings.
+        uses: rutkala-lab/spec-engine-template/cloudflare@b31267dfd479afc20192a08017d564eafbd944e9 # v1.0.0 of the Cloudflare setup
+        with:
+          config: scripts/cloudflare-setup.ts
+          live: ${{ github.ref == 'refs/heads/main' }}
       - name: Deploy
         # wrangler from the lockfile (devDependency), never a floating bunx download.
         run: |
