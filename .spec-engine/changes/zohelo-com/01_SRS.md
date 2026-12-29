@@ -82,7 +82,7 @@ Nothing is dropped, only ordered. Inside every release the core comes first. The
 | 3. New every day | sentences on new figures, new home page, calendar, feed | New figures in words, Home, Release calendar |
 | 4. Found and passed on | pictures for links, a line to quote, regions with more figures, the finding of an indicator | Sharing and quoting, Regions, Indicators, Frame and finding |
 | 5. When switched on | topics, research pieces, links into the BI portal | Topics, Research pieces |
-| 6. Complete | what the comparison with the standard elements of a website showed to be missing ([elements.md](elements.md)) | Legal and privacy, Build, checks and delivery, Regions, Research pieces |
+| 6. Complete | what the comparisons with the standard elements of a website ([elements.md](elements.md)) and with the words of the owner ([owner-check.md](owner-check.md)) showed to be missing | Legal and privacy, Build, checks and delivery, Regions, Research pieces |
 
 ### 1.9 Definitions
 
@@ -303,6 +303,12 @@ Nothing is dropped, only ordered. Inside every release the core comes first. The
   Status: new
   Source: R-40, R-41, R-44, issue #140, proposal
 
+##### Feature: The other products of zohelo
+
+- FRA-11 One page, linked from the footer of every page, shows all products of zohelo grouped by what they are for, each with one line on what a reader gets there. One that asks to sign in is marked so and has no link that leads to a locked door.
+  Status: new
+  Source: owner https://claude.ai/chat/c38112b0-0988-4720-a580-fb829719977b, proposal
+
 #### Core: Look and accessibility
 
 ##### Feature: One look
@@ -310,9 +316,9 @@ Nothing is dropped, only ordered. Inside every release the core comes first. The
 - LOO-01 Colours, type and components come from one list. A colour written elsewhere in the code is refused by the check.
   Status: change
   Source: R-56, R-57, R-60, R-67, issue #350, existing WS-38, existing WS-77, existing WS-78, existing WS-85, existing WS-27
-- LOO-02 The look, own or that of the BI portal, is the one the owner picks on pictures in the design step, and it is the only one on the site.
+- LOO-02 The look is the newspaper look that the owner picked on pictures on 27 December 2026, drawn for this site and not that of the BI portal, and it is the only one on the site.
   Status: change
-  Source: issue #350, issue #93, existing WS-88
+  Source: owner https://claude.ai/code/project/chan_01EeepAbybjno9DsptJWdutu?thread=cmsg_01EeepAbybjno9DsptJWdutuQd8gX1mDLCGSnarC5nHb57, issue #350, issue #93, existing WS-88
 
 ##### Feature: Usable by everybody
 
@@ -322,6 +328,9 @@ Nothing is dropped, only ordered. Inside every release the core comes first. The
 - LOO-04 The page about the site says how accessible it is, what does not work yet and whom to write to.
   Status: new
   Source: R-65, proposal
+- LOO-08 Menu, headings and charts are tried by script with two screen readers when pages or charts change: NVDA and VoiceOver.
+  Status: new
+  Source: owner https://claude.ai/chat/c38112b0-0988-4720-a580-fb829719977b
 
 ##### Feature: On every screen
 
@@ -411,6 +420,12 @@ Nothing is dropped, only ordered. Inside every release the core comes first. The
   Status: change
   Source: R-93, issue #33, issue #76, issue #120, existing WS-05, existing WS-99
 
+##### Feature: Documents without dead links
+
+- BLD-10 Every link in the documents of the repository leads somewhere. A script checks it before a merge.
+  Status: new
+  Source: owner https://claude.ai/code/project/chan_01EeepAbybjno9DsptJWdutu?thread=cmsg_01EeepAbybjno9DsptJWdutuQd8gX1mDLCGSnarC5nHb57
+
 ##### Feature: No broken site
 
 - BLD-04 The finished pages are opened by a script before they go live: every page kind, both languages, figures present, no empty block, all links inside the site lead somewhere. A fault stops the deploy.
@@ -472,7 +487,7 @@ Nothing is dropped, only ordered. Inside every release the core comes first. The
 
 ##### Feature: What goes
 
-- HOM-05 The chart of the day and the list of products are not on the site any more.
+- HOM-05 The chart of the day is not on the site any more, and the list of products is not on the home page any more (it gets its own page, FRA-11).
   Status: change
   Source: issue #477, issue #28, issue #80, existing WS-44, existing WS-46, existing WS-47
 
@@ -548,9 +563,9 @@ Nothing is dropped, only ordered. Inside every release the core comes first. The
 
 ##### Feature: Off until switched on
 
-- TOP-05 While the published files hold no topics, nothing on the site mentions them: no page, no menu entry, no block. When they come, the parts appear with the next build.
+- TOP-05 While the published files hold no topics, nothing on the site mentions them: no page, no menu entry, no block. When they come, the parts still stay off until the owner switches the topics on: one line in a file of the repository, which says no until then.
   Status: new
-  Source: issue #476, existing docs/decisions.md
+  Source: owner https://claude.ai/code/project/chan_01EeepAbybjno9DsptJWdutu?thread=cmsg_01EeepAbybjno9DsptJWdutuQd8gX1mDLCGSnarC5nHb57, issue #476, existing docs/decisions.md
 
 #### Module: Indicators
 
@@ -646,7 +661,7 @@ Nothing is dropped, only ordered. Inside every release the core comes first. The
 
 ##### Feature: How it is made
 
-- SRC-02 One page explains in plain words how figures are chosen, how sentences, ranks and topics are made, what the site calculates itself, and what the figures cannot say.
+- SRC-02 One page explains in plain words how figures are chosen, how sentences and ranks are made, and topics once they are switched on (TOP-05), what the site calculates itself, and what the figures cannot say.
   Status: new
   Source: R-165, R-166, R-167, R-170, issue #471, issue #476
 
@@ -683,6 +698,12 @@ Nothing is dropped, only ordered. Inside every release the core comes first. The
 - SHR-02 Every indicator page has a ready line to copy: publisher, indicator, period, value, the day it was read and the address.
   Status: change
   Source: R-179, R-184, existing WS-71
+
+##### Feature: Ready posts
+
+- SHR-03 Every new sentence and every piece has a ready post in both languages: a text of at most 280 characters, the picture for links and the address. Nothing is posted by itself until the owner has connected an account at a network.
+  Status: new
+  Source: owner https://claude.ai/chat/c38112b0-0988-4720-a580-fb829719977b, proposal
 
 ### 3.3 Usability requirements
 - USE-01 A new reader finds the newest inflation figure, says what it means and copies the line to quote within 1 minute on a phone, in 4 of 5 trials.
@@ -791,6 +812,7 @@ Not applicable: nobody and nothing depends on the site at the moment of use. Wro
 | Pages of all modules | a script opens them in a browser: normal, empty, at 320, 390 and 1440 pixels, with and without scripts; comparison with approved pictures; accessibility check |
 | Light pages, speed | measured in the check and once a week on the live site |
 | Feed and calendar | a second program reads the files; once by a person in the named programs |
+| Screen readers (LOO-08) | a script moves through the pages with NVDA and VoiceOver and compares what they say with the expected words |
 | Usability | the trial with five people (USE-01) |
 | Legal pages | read by the owner before the first official release |
 
@@ -811,6 +833,9 @@ Small tests of single functions are not asked for (owner, 26 Dec 2026); those th
 | :--- | :--- | :--- |
 | Figure and chart from different sources | no chart rather than another source (DAT-06) | that mixture was the worst fault of the live site |
 | Drafts of the new form | not shown (DAT-03) | the rule for a public site is released figures only |
+| List of products (HOM-05) | goes from the home page to a page of its own (FRA-11) | the owner wants the site to bring the products together; the home page is for what is new, and today both others ask to sign in |
+| Posts in social media (SHR-03) | the post is ready, nothing is posted by itself | the owner wished for it on 11 November 2026; posting needs accounts at the networks, which only the owner can open |
+| List of the indicators before they are public | none; the rule of DAT-03 decides | the owner asked for the list on 23 December 2026, got it the same day and has not answered it; on 29 December the owner said that they do not review before a release and judge the live products |
 | Links into the BI portal | only once it is open without sign-in (CHA-09) | a public reader would meet a locked door |
 | Inflation target of NBP | taken off until NBP answers (CHA-08) | the same rule as for all figures of NBP |
 | Counties and communes | not here (REG-04) | the BI portal has them planned, a Polish site does it already |
@@ -821,13 +846,14 @@ Small tests of single functions are not asked for (owner, 26 Dec 2026); those th
 | Containers and finished design rounds (#19, #21, #22, #346, #347, #348, #349) | ask for nothing by themselves | their open parts have issues of their own |
 | Newsletter, journal, reports, research data sets, growth (#227, #228, #230, #268, #270, #273, #274, #282, #283, #284, #364, #365) | see 1.2 and [questions.md](questions.md) | the owner's answer |
 | Topic without a figure of ours | shown, but not offered to search engines (TOP-03) | a page of links only is seen as poor content |
-| Cards to post by hand | no part of their own (SHR-01) | the picture for links is the same card |
+| Cards to post by hand | no picture of their own (SHR-01, SHR-03) | the picture for links is the same card |
 | Publishing at a set time | not in the product | the site is built four times a day by the clock; a piece appears with the merge that takes its draft mark away |
 | One store of pictures | not in the product | one owner and few pictures: each stands beside the text that uses it |
 | Addresses of voivodeships | names in place of numbers (REG-05) | a reader and a search engine can read them; the old ones lead on, so nothing is lost |
 | Sixth key figure | the interest rate, or the next of a written list (HOM-02) | the rate waits for NBP, so the list decides until then |
 
 ### Not checked
+- At which networks the owner wants to post. Nothing is posted until an account is connected (SHR-03).
 - Whether the accounts at GitHub, Cloudflare and the seller of the address ask for a second step today (SEC-02). Only the owner can see that.
 - On 28 December 2026 the private way to report a weakness was switched off in this repository (LEG-11), although SECURITY.md names it. Only the owner can switch it on.
 - The clauses of the ISO standards were not read; only their section names are used.

@@ -1,0 +1,65 @@
+Read by: https://claude.ai/code/session_01RVYcUut66JJLt9pJaqXkra
+The reader was a separate agent of that session, which had not written the specification.
+There were three readings by the same reader on 29 December 2026, and the specification was changed after the first and after the second: the first found seven lines not met (O-6, O-7, O-22, O-23, O-34, O-48, O-49); in the second O-7 and O-34 were still not met and O-49 was left out by Claude's decision; in the third no line is not met.
+
+- O-1 | "'zohelo' is the my main brand name under I will build all products" | https://claude.ai/chat/c38112b0-0988-4720-a580-fb829719977b | LOO-06, FRA-09
+- O-2 | "main 'zohelo.com' domain" | https://claude.ai/chat/c38112b0-0988-4720-a580-fb829719977b | FRA-09, FRA-10
+- O-3 | "you can migrate zohelo.com and data.zohelo.com into cloudflare" | https://claude.ai/chat/c38112b0-0988-4720-a580-fb829719977b | FRA-09, RUN-05
+- O-4 | "maybe, I will switch object storage provider in the future. The same for any other tools, services I use." | https://claude.ai/chat/c38112b0-0988-4720-a580-fb829719977b | FLX-01
+- O-5 | "if we need to redesign the zohelo.com stack then it is fine" | https://claude.ai/chat/c38112b0-0988-4720-a580-fb829719977b | DAT-03, DAT-04, FLX-01
+- O-6 | "is the main public services which somehow puts together all other products, package it into single service" | https://claude.ai/chat/c38112b0-0988-4720-a580-fb829719977b | FRA-11, CHA-09, DAT-01
+- O-7 | "it combines multiple subproducts and show them in some clever, structured, grouped way" | https://claude.ai/chat/c38112b0-0988-4720-a580-fb829719977b | FRA-11, CHA-09
+- O-8 | "One of the most critical purpose of it is to make users return to it" | https://claude.ai/chat/c38112b0-0988-4720-a580-fb829719977b | HOM-01, HOM-03, NEW-03, NEW-04, CAL-01
+- O-9 | "Currently, most of the content is dummy" | https://claude.ai/chat/c38112b0-0988-4720-a580-fb829719977b | DAT-01, DAT-08
+- O-10 | "and finaly in zohelo.com" | https://claude.ai/chat/c38112b0-0988-4720-a580-fb829719977b | DAT-03, MNT-01
+- O-11 | "you should provide one, dedicated visual layout/template, so all the colors, fonts etc are the same, all under the same logo" | https://claude.ai/chat/c38112b0-0988-4720-a580-fb829719977b | left out: the owner changed this on 27 December by picking the newspaper look on a card which said that the site and the BI portal may look different
+- O-12 | "The same layout I would like to have for data.zohelo.com and zohelo.com, but not yet sure if all features like sidebar will be required there" | https://claude.ai/chat/c38112b0-0988-4720-a580-fb829719977b | left out: the same later choice of the newspaper look for zohelo.com replaced it
+- O-13 | "zohelo-journal: all about collecting, writing, sharing news" | https://claude.ai/chat/c38112b0-0988-4720-a580-fb829719977b | left out: a product of its own; the owner answered on 27 December that the journal stays out of zohelo.com
+- O-14 | "available for commercil usage" | https://claude.ai/chat/c38112b0-0988-4720-a580-fb829719977b | DAT-05
+- O-15 | "The design is not decied by me" | https://claude.ai/chat/c38112b0-0988-4720-a580-fb829719977b | LOO-02
+- O-16 | "somehow has to do a research, then propose a design mockup" | https://claude.ai/chat/c38112b0-0988-4720-a580-fb829719977b | LOO-02
+- O-17 | "for zohelo.com it is become even worse now comparing to the beginning" | https://claude.ai/chat/c38112b0-0988-4720-a580-fb829719977b | LOO-01, LOO-02
+- O-18 | "it is really low-level. The KPI cards, the genetal layout of the page" | https://claude.ai/chat/c38112b0-0988-4720-a580-fb829719977b | HOM-01, HOM-02, LOO-02
+- O-19 | "the chart of the day is very unuseful, no value added" | https://claude.ai/chat/c38112b0-0988-4720-a580-fb829719977b | HOM-05
+- O-20 | "Also, it shows 2025 data" | https://claude.ai/chat/c38112b0-0988-4720-a580-fb829719977b | DAT-06, TRU-05, HOM-01
+- O-21 | "Dashboards layout available in bi.zohelo.com and zohelo.com" | https://claude.ai/chat/c38112b0-0988-4720-a580-fb829719977b | HOM-02, IND-02, REG-02
+- O-22 | "I highly expect the real evaluation on screen" | https://claude.ai/chat/c38112b0-0988-4720-a580-fb829719977b | LOO-08
+- O-23 | "always do this axe-core and other, including on screen testing" | https://claude.ai/chat/c38112b0-0988-4720-a580-fb829719977b | LOO-03, LOO-05, LOO-08
+- O-24 | "There is no choice between GUS or Eurostat. For now, we extract all, so later I can compare the same KPI across multiple sources" | https://claude.ai/chat/c38112b0-0988-4720-a580-fb829719977b | IND-04
+- O-25 | "The only thing in zohelo.com which I didn't assume in zohelo-bi is the 'news' content" | https://claude.ai/chat/c38112b0-0988-4720-a580-fb829719977b | NEW-01, NEW-03, TOP-02
+- O-26 | "building documents, analysis, reports in the standard formats, easly accessible for users, like .pdf, .ppt presentations" | https://claude.ai/chat/c38112b0-0988-4720-a580-fb829719977b | left out: one of several ideas for the whole project; the owner's next answer was that it all seems to be too many at the time
+- O-27 | "building mcp server allowing connection by other AI providers" | https://claude.ai/chat/c38112b0-0988-4720-a580-fb829719977b | left out: an idea for the whole project, not for this site, set aside by the same answer
+- O-28 | "But, I will nit publish simple things. This shoukd be automated" | https://claude.ai/chat/c38112b0-0988-4720-a580-fb829719977b | NEW-01, NEW-06, BLD-01
+- O-29 | "What I could publish is the results of my advanced reseaech" | https://claude.ai/chat/c38112b0-0988-4720-a580-fb829719977b | PIE-01, PIE-02
+- O-30 | "we syoukd be connected to some news sources, to have live tracking what is currenty hot topics and adjust the content visible in the portal" | https://claude.ai/chat/c38112b0-0988-4720-a580-fb829719977b | TOP-01, TOP-02, HOM-01
+- O-31 | "there cpuld be hit topics daily, weekly, monthly, quarterly and yearly" | https://claude.ai/chat/c38112b0-0988-4720-a580-fb829719977b | TOP-01
+- O-32 | "Ok, go ahead with A" | https://claude.ai/chat/c38112b0-0988-4720-a580-fb829719977b | TOP-02
+- O-33 | "to have dedicated news/media service, powered by data snd other products built" | https://claude.ai/chat/c38112b0-0988-4720-a580-fb829719977b | NEW-01, NEW-03, TOP-01, DAT-01
+- O-34 | "to be able to publish in social media" | https://claude.ai/chat/c38112b0-0988-4720-a580-fb829719977b | SHR-01, SHR-02, SHR-03
+- O-35 | "to have reseaech, so to really go into economic, econometrics" | https://claude.ai/chat/c38112b0-0988-4720-a580-fb829719977b | PIE-01, PIE-02, PIE-04
+- O-36 | "want someone to continue without my involvement and decisions" | https://claude.ai/chat/c38112b0-0988-4720-a580-fb829719977b | BLD-01, BLD-02, BLD-05
+- O-37 | "It generaly looks bad,.not as expected and worse comparing to previous version" | https://claude.ai/chat/c38112b0-0988-4720-a580-fb829719977b | LOO-01, LOO-02
+- O-38 | "We are not at the stage where we share it, so production is also test/staging" | https://claude.ai/chat/c38112b0-0988-4720-a580-fb829719977b | BLD-04, BLD-05
+- O-39 | "Can you stop zohelo.com repo development?" | https://claude.ai/chat/c38112b0-0988-4720-a580-fb829719977b | left out: the order of work in November, not what the site does; section 1.7 records it as open
+- O-40 | "I want then to store all sources for each KPIs/dataset" | https://claude.ai/chat/c38112b0-0988-4720-a580-fb829719977b | IND-04
+- O-41 | "So now, zohelo.com should not be rebuilt automatically after each publish" | https://claude.ai/chat/c38112b0-0988-4720-a580-fb829719977b | left out: said while the site was turned off; on 27 December the owner approved that new data goes live by itself
+- O-42 | "Every area of the product ends up with a baseline spec" | https://claude.ai/code/project/chan_01EeepAbybjno9DsptJWdutu?thread=cmsg_01EeepAbybjno9DsptJWdutuQd8gX1mDLCGSnarC5nHb57 | left out: a rule for the review of the repository, not a function of the site
+- O-43 | "Never put personal data (my address, names, private files) in the repo, commits or PR text" | https://claude.ai/code/project/chan_01EeepAbybjno9DsptJWdutu?thread=cmsg_01EeepAbybjno9DsptJWdutuQd8gX1mDLCGSnarC5nHb57 | LEG-04
+- O-44 | "there should be mandatory elements which should be there" | https://claude.ai/code/project/chan_01EeepAbybjno9DsptJWdutu?thread=cmsg_01EeepAbybjno9DsptJWdutuDuvffCooXMCMiGRa4RcDVJ | BLD-03, BLD-06, LEG-09, SEC-02, RUN-04
+- O-45 | "I think there should be one source of truth, the same rule should be for each repo, project docs etc." | https://claude.ai/code/project/chan_01EeepAbybjno9DsptJWdutu?thread=cmsg_01EeepAbybjno9DsptJWdutu8owqEPAKHtzdB5yDmGm56X | left out: about the documents and rules of the repositories, not about the site
+- O-46 | "Script works it out" | https://claude.ai/code/project/chan_01EeepAbybjno9DsptJWdutu?thread=cmsg_01EeepAbybjno9DsptJWdutuQd8gX1mDLCGSnarC5nHb57 | DAT-03
+- O-47 | "When a website needs them" | https://claude.ai/code/project/chan_01EeepAbybjno9DsptJWdutu?thread=cmsg_01EeepAbybjno9DsptJWdutuQd8gX1mDLCGSnarC5nHb57 | DAT-05
+- O-48 | "Approve the list" | https://claude.ai/code/project/chan_01EeepAbybjno9DsptJWdutu?thread=cmsg_01EeepAbybjno9DsptJWdutuQd8gX1mDLCGSnarC5nHb57 | LOO-03, BLD-06, BLD-02, BLD-10, DAT-05, BLD-03
+- O-49 | "Show me the list first" | https://claude.ai/code/project/chan_01EeepAbybjno9DsptJWdutu?thread=cmsg_01EeepAbybjno9DsptJWdutuH18SxERR74GBYxpK4RPTjE | left out: Claude's decision, not the owner's, written in section 5. The list was sent on 23 December and no answer was found; on 29 December the owner said in general, not about this list, that they will not review before a release and will validate only deployed products
+- O-50 | "I dont need small tests" | https://claude.ai/code/project/chan_01EeepAbybjno9DsptJWdutu?thread=cmsg_01EeepAbybjno9DsptJWdutuEMg9x2mk7J7LoeXp6vwWsW | BLD-04, BLD-06
+- O-51 | "dont build uat. We are still.in dev lhase, no official releasy. So, prod is also uat" | https://claude.ai/code/project/chan_01EeepAbybjno9DsptJWdutu?thread=cmsg_01EeepAbybjno9DsptJWdutuHPiwRnwtLkmNmAPLk8J6dy | BLD-04, BLD-05
+- O-52 | "the resesrch on all backlog. All prsctices, standards layoutz ux/ui" | https://claude.ai/code/project/chan_01EeepAbybjno9DsptJWdutu?thread=cmsg_01EeepAbybjno9DsptJWdutuS1pYynBbr9DnYsaXktuawb | left out: how the specification is made; the findings stand in research.md
+- O-53 | "Keep, for you only" | https://claude.ai/code/project/chan_01EeepAbybjno9DsptJWdutu?thread=cmsg_01EeepAbybjno9DsptJWdutuQd8gX1mDLCGSnarC5nHb57 | TOP-05
+- O-54 | "Leave them out" | https://claude.ai/code/project/chan_01EeepAbybjno9DsptJWdutu?thread=cmsg_01EeepAbybjno9DsptJWdutuQd8gX1mDLCGSnarC5nHb57 | NEW-07
+- O-55 | "Yes, when they name zohelo" | https://claude.ai/code/project/chan_01EeepAbybjno9DsptJWdutu?thread=cmsg_01EeepAbybjno9DsptJWdutuQd8gX1mDLCGSnarC5nHb57 | LEG-05
+- O-56 | "My name and an email" | https://claude.ai/code/project/chan_01EeepAbybjno9DsptJWdutu?thread=cmsg_01EeepAbybjno9DsptJWdutuQd8gX1mDLCGSnarC5nHb57 | LEG-03, LEG-04
+- O-57 | "Approve, start the design" | https://claude.ai/code/project/chan_01EeepAbybjno9DsptJWdutu?thread=cmsg_01EeepAbybjno9DsptJWdutuQd8gX1mDLCGSnarC5nHb57 | NEW-01, NEW-02, IND-02, REG-01, CAL-02, PIE-01, TOP-05, BLD-01, BLD-04
+- O-58 | "Approve, newspaper look" | https://claude.ai/code/project/chan_01EeepAbybjno9DsptJWdutu?thread=cmsg_01EeepAbybjno9DsptJWdutuQd8gX1mDLCGSnarC5nHb57 | LOO-02
+- O-59 | "ma datory elements(core, modules, features) which are mandatory" | https://claude.ai/code/project/chan_01EeepAbybjno9DsptJWdutu?thread=cmsg_01EeepAbybjno9DsptJWdutuAfQtRSENqu2QiQN8J6HPtB | FRA-09, FRA-10, LEG-09, LEG-10, LEG-11, RUN-04, RUN-05, SEC-02
+- O-60 | "Then, we are surr we didnt miss anything" | https://claude.ai/code/project/chan_01EeepAbybjno9DsptJWdutu?thread=cmsg_01EeepAbybjno9DsptJWdutuAfQtRSENqu2QiQN8J6HPtB | LEG-10, RUN-04, SEC-02
+- O-61 | "Add as proposed" | https://claude.ai/code/project/chan_01EeepAbybjno9DsptJWdutu?thread=cmsg_01EeepAbybjno9DsptJWdutuAfQtRSENqu2QiQN8J6HPtB | FRA-09, FRA-10, LEG-09, LEG-10, LEG-11, REG-05, PIE-03, PIE-04, SEC-02, RUN-04, RUN-05
