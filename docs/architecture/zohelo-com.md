@@ -24,7 +24,7 @@ state, target state, the gap, and the fitness checks that keep the site on the t
   Vega spec builders. zohelo-bi consumes it as a GitHub Release tarball (D3, `design-release.yml`). The site forces
   the light theme until components use token classes (D21).
 - **Hosting.** Cloudflare Pages project `zohelo` (zohelo.com, www.zohelo.com), deployed by `deploy.yml` on every
-  push to `main` (setup as code in `scripts/cloudflare-setup.ts`, a smoke check for "Polska w danych", a GitHub
+  push to `main` (settings in `scripts/cloudflare-setup.ts` for the lab's shared Cloudflare setup, a smoke check for "Polska w danych", a GitHub
   Release per production deploy); a manual run on a branch deploys a preview. Public, no sign-in.
 - **Page weight.** Pages without a chart load the client entry, the router chunk and the root stylesheet; pages
   with a chart also load the Vega chunk, which is the largest asset. The home page loads it (chart of the day).
