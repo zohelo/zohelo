@@ -47,6 +47,13 @@ Extra firings are harmless: the scheduler only dispatches runs that are due.
 3. First push deploys a preview; merge to `main` attaches `<name>.zohelo.com`.
 4. Add the product to [architecture.md](architecture.md) and [infrastructure.md](infrastructure.md).
 
+## Let test users try the site
+
+An AI agent plays a person who sees the site for the first time and reports where they got stuck. Roles, tasks and the
+version of the lab are in `scripts/testers.config.mjs`. After `bun run build`:
+`node <lab>/testers/tester.mjs start --config scripts/testers.config.mjs --role citizen` prints one sentence for a fresh
+`first-time-user` agent. Install, report and stop: [testers/ of the lab](https://github.com/rutkala-lab/spec-engine-template/tree/main/testers).
+
 ## A site is down
 
 1. Cloudflare → Workers & Pages → the project → Deployments: the latest production deployment should be green. If not, **Rollback** to the previous deployment (one click).
