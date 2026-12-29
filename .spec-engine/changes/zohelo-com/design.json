@@ -80,6 +80,7 @@
     "checks/repo/frame",
     "checks/site/frame",
     "content/old-addresses.yaml",
+    "content/products.yaml",
     "react-router.config.ts",
     "scripts/after-build/frame",
     "scripts/not-found.ts",
@@ -113,6 +114,7 @@
    "name": "Look and accessibility",
    "paths": [
     "checks/daily/look",
+    "checks/listen",
     "checks/proof/look",
     "checks/repo/look",
     "checks/site/look",
@@ -194,6 +196,7 @@
     "checks/live/stopped.ts",
     "checks/parts",
     "checks/proof/delivery",
+    "checks/proof/worlds",
     "checks/repo/delivery",
     "checks/run.ts",
     "checks/site/delivery",
@@ -300,7 +303,8 @@
     "Frame and finding",
     "Look and accessibility",
     "Legal and privacy",
-    "Build, checks and delivery"
+    "Build, checks and delivery",
+    "Sharing and quoting"
    ]
   },
   {
@@ -310,6 +314,7 @@
     "checks/proof/topics",
     "checks/repo/topics",
     "checks/site/topics",
+    "content/topics.yaml",
     "scripts/after-build/topics",
     "src/topics"
    ],
@@ -541,7 +546,8 @@
    "cloudflare-pages",
    "cloudflare-r2",
    "cloudflare-web-analytics",
-   "actionlint"
+   "actionlint",
+   "guidepup"
   ],
   "package": [
    "react",
